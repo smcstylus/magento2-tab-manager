@@ -1,0 +1,41 @@
+{
+    "smcstylus_tabmanager_tab": {
+        "column": {
+            "tab_id": true,
+            "identifier": true,
+            "type": true,
+            "theme_child": true,
+            "cms_block": true,
+            "sort_order": true,
+            "is_active": true,
+            "icon_class": true,
+            "custom_css": true,
+            "custom_js": true,
+            "created_at": true,
+            "updated_at": true,
+            "display_conditions": true
+        },
+        "index": {
+            "SMCSTYLUS_TABMANAGER_TAB_IS_ACTIVE_SORT_ORDER": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_TABMANAGER_TAB_IDENTIFIER": true
+        }
+    },
+    "smcstylus_tabmanager_tab_store": {
+        "column": {
+            "row_id": true,
+            "tab_id": true,
+            "store_id": true,
+            "title": true,
+            "content": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_TABMANAGER_TAB_STORE_TAB_ID_STORE_ID": true,
+            "SMCSTYLUS_TABMANAGER_TAB_STORE_TAB_ID_SMCSTYLUS_TABMANAGER_TAB_TAB_ID": true,
+            "SMCSTYLUS_TABMANAGER_TAB_STORE_STORE_ID_STORE_STORE_ID": true
+        }
+    }
+}

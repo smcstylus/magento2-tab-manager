@@ -1,0 +1,31 @@
+<?php
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Form Enhancements Bootstrap
+ * ============================================================
+ *
+ * Hands the shared MainCore widget JS its configuration, then
+ * wires this module's own type-driven field visibility on top.
+ * No markup of its own: SMCstylus_MainCore/js/form-widgets builds
+ * the inserter bar, icon picker/browser and collapsible scope
+ * fieldsets; js/tab-type-fields shows/hides the type-specific
+ * fields against the rendered form.
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Template
+ * @version   1.2.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ *
+ * @var \SMCstylus\TabManager\Block\Adminhtml\Tab\Edit\FormEnhancements $block
+ */
+?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "SMCstylus_MainCore/js/form-widgets": <?= /* @noEscape */ $block->getJsConfigJson() ?>,
+        "SMCstylus_TabManager/js/tab-type-fields": {}
+    }
+}
+</script>

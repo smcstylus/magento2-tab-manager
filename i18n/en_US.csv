@@ -1,0 +1,221 @@
+Tab types,Tab types
+Text / WYSIWYG,Text / WYSIWYG
+"Per-store HTML content that processes Magento directives such as widget, block, store url and media url.","Per-store HTML content that processes Magento directives such as widget, block, store url and media url."
+CMS block,CMS block
+"Renders a CMS block by identifier, with each store view resolving its own version automatically.","Renders a CMS block by identifier, with each store view resolving its own version automatically."
+Existing theme tab,Existing theme tab
+"Keep, rename per store or reorder a tab already hardcoded by the theme, such as Description or Reviews.","Keep, rename per store or reorder a tab already hardcoded by the theme, such as Description or Reviews."
+Behaviour,Behaviour
+Exclusive mode,Exclusive mode
+"As soon as one active tab exists, the product page shows only the tabs defined here, including Porto custom tabs, until the module is disabled.","As soon as one active tab exists, the product page shows only the tabs defined here, including Porto custom tabs, until the module is disabled."
+Multistore,Multistore
+Each tab has a default scope plus an optional title and content override per store view.,Each tab has a default scope plus an optional title and content override per store view.
+Create a tab,Create a tab
+Add a new tab and give it a default title and sort order.,Add a new tab and give it a default title and sort order.
+New tab,New tab
+Choose its type,Choose its type
+"Pick Text / WYSIWYG, CMS block, or an existing theme tab to manage.","Pick Text / WYSIWYG, CMS block, or an existing theme tab to manage."
+Add per-store overrides,Add per-store overrides
+Set a store-specific title or content wherever a store view should differ from the default scope.,Set a store-specific title or content wherever a store view should differ from the default scope.
+Manage and reorder,Manage and reorder
+"Enable, disable and drag tabs into order from the tab grid.","Enable, disable and drag tabs into order from the tab grid."
+Manage tabs,Manage tabs
+Getting started,Getting started
+"Tab Manager lives under `SMCstylus Tools > Tab Manager` in the admin menu, with two screens: **Manage Tabs** and **About**. There is no settings page: the module ships no `system.xml`, so every behaviour is controlled from the tab grid and the tab edit form.","Tab Manager lives under `SMCstylus Tools > Tab Manager` in the admin menu, with two screens: **Manage Tabs** and **About**. There is no settings page: the module ships no `system.xml`, so every behaviour is controlled from the tab grid and the tab edit form."
+"The module follows an exclusive-mode contract. With no active tab defined, the product page is left exactly as the theme built it. As soon as one active tab exists, the product page shows only the tabs defined in Tab Manager, hiding every other theme or core tab, until the module is disabled or every managed tab is deactivated.","The module follows an exclusive-mode contract. With no active tab defined, the product page is left exactly as the theme built it. As soon as one active tab exists, the product page shows only the tabs defined in Tab Manager, hiding every other theme or core tab, until the module is disabled or every managed tab is deactivated."
+Open `Manage Tabs` and click **Add New Tab**.,Open `Manage Tabs` and click **Add New Tab**.
+"Give it an **Identifier** and pick a **Type**: Text / WYSIWYG, CMS Block, or Existing theme tab.","Give it an **Identifier** and pick a **Type**: Text / WYSIWYG, CMS Block, or Existing theme tab."
+"Fill in the **Default Scope** title and content (or the theme tab / CMS block selector, depending on type), set **Status** to Active, and save.","Fill in the **Default Scope** title and content (or the theme tab / CMS block selector, depending on type), set **Status** to Active, and save."
+Saving the first active tab switches exclusive mode on immediately for every store view. Build and check the tab before setting **Status** to Active if the storefront must not change yet.,Saving the first active tab switches exclusive mode on immediately for every store view. Build and check the tab before setting **Status** to Active if the storefront must not change yet.
+"Every managed tab is one of three types, chosen in the **Type** field. Switching type does not clear the other fields, so the same tab can be repurposed without retyping the identifier or sort order.","Every managed tab is one of three types, chosen in the **Type** field. Switching type does not clear the other fields, so the same tab can be repurposed without retyping the identifier or sort order."
+Type,Type
+What it renders,What it renders
+Typical use,Typical use
+"The stored HTML, filtered through the CMS block template filter, so `{{widget}}`, `{{block}}`, `{{store url=""…""}}` and `{{media url=""…""}}` all work.","The stored HTML, filtered through the CMS block template filter, so `{{widget}}`, `{{block}}`, `{{store url=""…""}}` and `{{media url=""…""}}` all work."
+Free-form tab content authored directly in the admin.,Free-form tab content authored directly in the admin.
+`Magento\\Cms\\Block\\BlockByIdentifier` for the chosen identifier; Magento resolves the store-specific version natively.,`Magento\\Cms\\Block\\BlockByIdentifier` for the chosen identifier; Magento resolves the store-specific version natively.
+"Content already maintained as a CMS block, or shared with other parts of the site.","Content already maintained as a CMS block, or shared with other parts of the site."
+"Whatever block already fills that slot — Description, Reviews, an attachments tab — rendered through a proxy so it can be renamed or moved.","Whatever block already fills that slot — Description, Reviews, an attachments tab — rendered through a proxy so it can be renamed or moved."
+"Reordering or renaming a tab the theme hardcodes, without touching its own logic.","Reordering or renaming a tab the theme hardcodes, without touching its own logic."
+"A tab is only rendered when its type has what it needs: a Text tab needs a title and content, a CMS Block tab needs an identifier and a title, a theme tab needs a **Theme Tab** selection. A tab missing any of that is silently skipped, even when marked Active.","A tab is only rendered when its type has what it needs: a Text tab needs a title and content, a CMS Block tab needs an identifier and a title, a theme tab needs a **Theme Tab** selection. A tab missing any of that is silently skipped, even when marked Active."
+Tab settings reference,Tab settings reference
+"These are the fields on the tab edit form, exactly as labelled there.","These are the fields on the tab edit form, exactly as labelled there."
+Field,Field
+What it controls,What it controls
+Required,Required
+Identifier,Identifier
+"Unique slug: a-z, 0-9, `_` and `-`. Builds the tab's element id and CSS selector.","Unique slug: a-z, 0-9, `_` and `-`. Builds the tab's element id and CSS selector."
+Always,Always
+"Text / WYSIWYG, CMS Block, or Existing theme tab.","Text / WYSIWYG, CMS Block, or Existing theme tab."
+Theme Tab,Theme Tab
+"Alias of the existing theme/core tab this entry manages, detected from the theme layout.","Alias of the existing theme/core tab this entry manages, detected from the theme layout."
+Type = Existing theme tab,Type = Existing theme tab
+Identifier of the CMS block to render.,Identifier of the CMS block to render.
+Type = CMS Block,Type = CMS Block
+Icon CSS class,Icon CSS class
+"Class shown before the tab label. The bundled Remix Icon set works (`ri-file-text-line`), and so does any icon font the theme already loads.","Class shown before the tab label. The bundled Remix Icon set works (`ri-file-text-line`), and so does any icon font the theme already loads."
+"Optional, any type","Optional, any type"
+Sort Order,Sort Order
+"Position among the shown tabs, ascending. Rewritten in steps of 10 whenever the grid is reordered by drag and drop.","Position among the shown tabs, ascending. Rewritten in steps of 10 whenever the grid is reordered by drag and drop."
+Status,Status
+Active or Inactive. At least one active tab turns exclusive mode on for every store view.,Active or Inactive. At least one active tab turns exclusive mode on for every store view.
+"Printed once inside a `<style>` tag on every product page where this tab is shown. All store views, no `<style>` tags in the field itself.","Printed once inside a `<style>` tag on every product page where this tab is shown. All store views, no `<style>` tags in the field itself."
+Optional,Optional
+JavaScript,JavaScript
+"Printed once inside a `<script>` tag on the same pages. All store views, no `<script>` tags in the field itself.","Printed once inside a `<script>` tag on the same pages. All store views, no `<script>` tags in the field itself."
+Tab Title (per scope),Tab Title (per scope)
+Store-specific title. **Default Scope** is the fallback used by every store view that leaves its own title empty.,Store-specific title. **Default Scope** is the fallback used by every store view that leaves its own title empty.
+Text/CMS Block: required at Default Scope. Theme tab: optional rename.,Text/CMS Block: required at Default Scope. Theme tab: optional rename.
+Content (per scope),Content (per scope)
+"WYSIWYG body, used only by Text tabs. Magento directives are processed.","WYSIWYG body, used only by Text tabs. Magento directives are processed."
+Text tabs only,Text tabs only
+Display conditions,Display conditions
+"Every tab can be limited to some products. Under **Display conditions**, choose **Show only when it matches the rules below**, then **Match ALL rules** or **Match ANY rule**, and add rules with **+ Add rule**.","Every tab can be limited to some products. Under **Display conditions**, choose **Show only when it matches the rules below**, then **Match ALL rules** or **Match ANY rule**, and add rules with **+ Add rule**."
+Compared with,Compared with
+Category,Category
+"The categories the product is assigned to, by id.","The categories the product is assigned to, by id."
+Attribute,Attribute
+"The chosen attribute: its stored value, and for dropdowns also the option label.","The chosen attribute: its stored value, and for dropdowns also the option label."
+Product type,Product type
+"simple, configurable, bundle and the other Magento product types.","simple, configurable, bundle and the other Magento product types."
+SKU,SKU
+The product SKU.,The product SKU.
+Product ID,Product ID
+The product id.,The product id.
+Customer group,Customer group
+The visitor's customer group; NOT LOGGED IN for guests.,The visitor's customer group; NOT LOGGED IN for guests.
+"Operators: **is any of**, **is none of**, **equals**, **does not equal**, **contains**, **has a value**, **has no value**. Comparisons ignore case. A rule left without a value, or an Attribute rule without an attribute, is dropped when the tab is saved.","Operators: **is any of**, **is none of**, **equals**, **does not equal**, **contains**, **has a value**, **has no value**. Comparisons ignore case. A rule left without a value, or an Attribute rule without an attribute, is dropped when the tab is saved."
+A product that matches no managed tab keeps the theme's own tabs. Customer-group rules are safe with the full page cache: Magento caches a separate page per customer group.,A product that matches no managed tab keeps the theme's own tabs. Customer-group rules are safe with the full page cache: Magento caches a separate page per customer group.
+Reordering and mass actions,Reordering and mass actions
+"The **Manage Tabs** grid sorts by **Sort Order** ascending by default. The Sort Order column carries a drag handle, and dragging a row rewrites every visible tab's order in steps of 10 (10, 20, 30, …), leaving room to slot a tab in between later without renumbering everything.","The **Manage Tabs** grid sorts by **Sort Order** ascending by default. The Sort Order column carries a drag handle, and dragging a row rewrites every visible tab's order in steps of 10 (10, 20, 30, …), leaving room to slot a tab in between later without renumbering everything."
+"Drag and drop only works while the grid is sorted by **Sort Order** ascending. Sorting by any other column disables it with the message ""Sort the grid by Sort Order ascending to reorder by dragging.""","Drag and drop only works while the grid is sorted by **Sort Order** ascending. Sorting by any other column disables it with the message ""Sort the grid by Sort Order ascending to reorder by dragging."""
+"The grid has no filter row or saved filter state by design: a shop has a handful of tabs, they fit on one page, and a hidden filter would make the drag ordering meaningless. Selecting rows and using the mass action dropdown offers **Delete**, **Enable** and **Disable**.","The grid has no filter row or saved filter state by design: a shop has a handful of tabs, they fit on one page, and a hidden filter would make the drag ordering meaningless. Selecting rows and using the mass action dropdown offers **Delete**, **Enable** and **Disable**."
+Directives inside tab content,Directives inside tab content
+"Three blocks fill gaps Magento's own directives do not cover. They work inside any Text tab, CMS block or CMS page, through the native `{{block}}` directive.","Three blocks fill gaps Magento's own directives do not cover. They work inside any Text tab, CMS block or CMS page, through the native `{{block}}` directive."
+One product attribute,One product attribute
+"`code` may list several comma-separated attribute codes; the first one with a value wins, so one tab can serve product families that store the same fact under different attributes. `default`, `prefix` and `suffix` are optional. Output follows the attribute's own front-end configuration: HTML-allowed attributes print as markup, everything else is escaped.","`code` may list several comma-separated attribute codes; the first one with a value wins, so one tab can serve product families that store the same fact under different attributes. `default`, `prefix` and `suffix` are optional. Output follows the attribute's own front-end configuration: HTML-allowed attributes print as markup, everything else is escaped."
+Conditional CMS block,Conditional CMS block
+"Rules are separated by `;`, the first match wins. A condition is an attribute code, optionally negated with `!`; it counts as true when the attribute has a value other than empty, `0` or ""No"". `default` names the CMS block identifier to use when nothing matches.","Rules are separated by `;`, the first match wins. A condition is an attribute code, optionally negated with `!`; it counts as true when the attribute has a value other than empty, `0` or ""No"". `default` names the CMS block identifier to use when nothing matches."
+Product attachments,Product attachments
+"Renders the current product's Amasty Product Attachment files, with a heading printed only when there is at least one file. Renders nothing when the product has none, when the attachment module is unavailable, or outside a product page.","Renders the current product's Amasty Product Attachment files, with a heading printed only when there is at least one file. Renders nothing when the product has none, when the attachment module is unavailable, or outside a product page."
+How it interacts with the theme,How it interacts with the theme
+"An observer on `layout_generate_blocks_after` runs once the product page layout is built. It looks for the `product.info.details` block and, once at least one active tab exists, hides every theme/core tab in its `detailed_info` group that Tab Manager does not manage, injects the managed tabs, and reorders everything by **Sort Order**. No code is removed: disabling the module, or deactivating every tab, hands the page straight back to the theme.","An observer on `layout_generate_blocks_after` runs once the product page layout is built. It looks for the `product.info.details` block and, once at least one active tab exists, hides every theme/core tab in its `detailed_info` group that Tab Manager does not manage, injects the managed tabs, and reorders everything by **Sort Order**. No code is removed: disabling the module, or deactivating every tab, hands the page straight back to the theme."
+"An **Existing theme tab** entry does not re-render the theme's block: the original block is detached from its layout position and re-attached through `SMCstylus\\TabManager\\Block\\ThemeTabProxy`, so a tab like Reviews keeps its own pagination and form while still being movable to any position.","An **Existing theme tab** entry does not re-render the theme's block: the original block is detached from its layout position and re-attached through `SMCstylus\\TabManager\\Block\\ThemeTabProxy`, so a tab like Reviews keeps its own pagination and form while still being movable to any position."
+"Custom CSS and JS from the tabs shown on a page are collected once and attached to the first of these containers that exists in the layout: `head.additional`, `content`, `before.body.end`. The bundled Remix Icon stylesheet is only loaded when a tab on the page actually uses one of its classes.","Custom CSS and JS from the tabs shown on a page are collected once and attached to the first of these containers that exists in the layout: `head.additional`, `content`, `before.body.end`. The bundled Remix Icon stylesheet is only loaded when a tab on the page actually uses one of its classes."
+"On a Porto theme, a plugin on `Smartwave\\Porto\\Helper\\Customtabs::getCustomTabs()` empties Porto's own custom CMS/attribute tabs while Tab Manager is actively managing tabs, so the exclusive-mode contract holds even for tabs Porto renders outside the `detailed_info` group. This plugin targets Porto specifically; on a non-Porto theme the rest of the module still works unchanged.","On a Porto theme, a plugin on `Smartwave\\Porto\\Helper\\Customtabs::getCustomTabs()` empties Porto's own custom CMS/attribute tabs while Tab Manager is actively managing tabs, so the exclusive-mode contract holds even for tabs Porto renders outside the `detailed_info` group. This plugin targets Porto specifically; on a non-Porto theme the rest of the module still works unchanged."
+Multiple store views,Multiple store views
+"Every tab has one global definition — identifier, type, sort order, status, icon, custom CSS/JS — plus a set of per-scope title/content rows, one per store view plus **Default Scope** (store 0). A store view that leaves its title and content empty falls back to Default Scope automatically; saving both empty on a store view removes that override entirely rather than storing blank values.","Every tab has one global definition — identifier, type, sort order, status, icon, custom CSS/JS — plus a set of per-scope title/content rows, one per store view plus **Default Scope** (store 0). A store view that leaves its title and content empty falls back to Default Scope automatically; saving both empty on a store view removes that override entirely rather than storing blank values."
+"For an **Existing theme tab**, the per-scope title is an optional rename: leaving it empty keeps the theme's own label for that store view. For CMS Block tabs, the block content itself is resolved per store view by Magento's own CMS block storage; only the title comes from Tab Manager's scope rows.","For an **Existing theme tab**, the per-scope title is an optional rename: leaving it empty keeps the theme's own label for that store view. For CMS Block tabs, the block content itself is resolved per store view by Magento's own CMS block storage; only the title comes from Tab Manager's scope rows."
+Troubleshooting,Troubleshooting
+Symptom,Symptom
+Cause and fix,Cause and fix
+Product page still shows the original theme tabs,Product page still shows the original theme tabs
+No tab is Active yet. Exclusive mode only turns on once at least one managed tab is Active; until then the module changes nothing.,No tab is Active yet. Exclusive mode only turns on once at least one managed tab is Active; until then the module changes nothing.
+A tab is Active but missing from the storefront,A tab is Active but missing from the storefront
+"Its type is missing what it needs: a Text tab needs a title and content on the resolved scope, a CMS Block tab needs an identifier and a title, a theme tab needs a Theme Tab selection that actually exists on that page.","Its type is missing what it needs: a Text tab needs a title and content on the resolved scope, a CMS Block tab needs an identifier and a title, a theme tab needs a Theme Tab selection that actually exists on that page."
+A tab shows on some products only,A tab shows on some products only
+"Its display conditions exclude the others. Open the tab, check **Display conditions**, or choose **Show on every product**.","Its display conditions exclude the others. Open the tab, check **Display conditions**, or choose **Show on every product**."
+Editing a tab does not change the storefront,Editing a tab does not change the storefront
+"The product page is served from full page cache. Tab Manager has no cache tags of its own, so a tab edit does not invalidate it automatically; flush the cache after saving.","The product page is served from full page cache. Tab Manager has no cache tags of its own, so a tab edit does not invalidate it automatically; flush the cache after saving."
+Custom CSS/JS from a tab never appears on the page,Custom CSS/JS from a tab never appears on the page
+"None of `head.additional`, `content` or `before.body.end` exist in the theme's layout for that page, so the assets block has nowhere to attach and is silently skipped.","None of `head.additional`, `content` or `before.body.end` exist in the theme's layout for that page, so the assets block has nowhere to attach and is silently skipped."
+Porto's own custom tabs still show next to managed tabs,Porto's own custom tabs still show next to managed tabs
+"The suppression plugin only targets `Smartwave\\Porto\\Helper\\Customtabs`. On a non-Porto theme it has no effect; on Porto, check that at least one managed tab is Active.","The suppression plugin only targets `Smartwave\\Porto\\Helper\\Customtabs`. On a non-Porto theme it has no effect; on Porto, check that at least one managed tab is Active."
+Drag and drop does not reorder the grid,Drag and drop does not reorder the grid
+The grid must be sorted by Sort Order ascending; any other sort disables dragging.,The grid must be sorted by Sort Order ascending; any other sort disables dragging.
+Save fails with an identifier error,Save fails with an identifier error
+"Identifier accepts only a-z, 0-9, `_` and `-`, and must be unique across all tabs (enforced by a database constraint as well as the form validation).","Identifier accepts only a-z, 0-9, `_` and `-`, and must be unique across all tabs (enforced by a database constraint as well as the form validation)."
+"""Manage Tabs"" or ""About"" is missing from the menu","""Manage Tabs"" or ""About"" is missing from the menu"
+The signed-in admin role lacks the `SMCstylus_TabManager::tabs` or `SMCstylus_TabManager::about` ACL resource. Grant it under System > Permissions > User Roles.,The signed-in admin role lacks the `SMCstylus_TabManager::tabs` or `SMCstylus_TabManager::about` ACL resource. Grant it under System > Permissions > User Roles.
+Manage Product Tabs,Manage Product Tabs
+Add New Tab,Add New Tab
+Save Tab,Save Tab
+Save and Continue Edit,Save and Continue Edit
+"Edit Tab ""%1""","Edit Tab ""%1"""
+New Tab,New Tab
+is any of,is any of
+is none of,is none of
+equals,equals
+does not equal,does not equal
+contains,contains
+has a value,has a value
+has no value,has no value
+Show on every product,Show on every product
+Show only when it matches the rules below,Show only when it matches the rules below
+Match ALL rules,Match ALL rules
+Match ANY rule,Match ANY rule
++ Add rule,+ Add rule
+Remove,Remove
+— attribute —,— attribute —
+value,value
+comma-separated,comma-separated
+Tab Settings,Tab Settings
+"Unique slug: a-z, 0-9, ""_"" and ""-"" (e.g. ""installation"", ""faq"").","Unique slug: a-z, 0-9, ""_"" and ""-"" (e.g. ""installation"", ""faq"")."
+Text uses the per-store content below. CMS Block ignores content. Existing theme tab keeps the theme output and only renames/reorders it.,Text uses the per-store content below. CMS Block ignores content. Existing theme tab keeps the theme output and only renames/reorders it.
+"Only for type ""Existing theme tab"": the hardcoded theme/core tab this entry manages.","Only for type ""Existing theme tab"": the hardcoded theme/core tab this entry manages."
+CMS Block,CMS Block
+"Only for type ""CMS Block"": the block identifier; Magento serves each store its own block version.","Only for type ""CMS Block"": the block identifier; Magento serves each store its own block version."
+"Optional icon shown before the tab label — use ""Browse all icons"" to pick one by sight. Remix Icon ships with this module (e.g. <code>ri-file-text-line</code>); the icon fonts the theme already loads can be used too. Works for theme tabs as well, keeping their original label.","Optional icon shown before the tab label — use ""Browse all icons"" to pick one by sight. Remix Icon ships with this module (e.g. <code>ri-file-text-line</code>); the icon fonts the theme already loads can be used too. Works for theme tabs as well, keeping their original label."
+Active,Active
+Inactive,Inactive
+Display Conditions,Display Conditions
+Show this tab,Show this tab
+"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs."
+Custom CSS / JS (all store views),Custom CSS / JS (all store views)
+CSS,CSS
+Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.,Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.
+Rendered inside a &lt;script&gt; tag on product pages where this tab is shown. Without &lt;script&gt; tags — JS only.,Rendered inside a &lt;script&gt; tag on product pages where this tab is shown. Without &lt;script&gt; tags — JS only.
+Default Scope (fallback for all store views),Default Scope (fallback for all store views)
+Store View: %1,Store View: %1
+Tab Title,Tab Title
+Required for Text/CMS tabs; optional rename for theme tabs.,Required for Text/CMS tabs; optional rename for theme tabs.
+Leave empty to fall back to the default scope.,Leave empty to fall back to the default scope.
+Content,Content
+"Only used by Text tabs. Magento directives are processed: {{widget ...}}, {{block ...}}, {{store url=""…""}}, {{media url=""…""}}.","Only used by Text tabs. Magento directives are processed: {{widget ...}}, {{block ...}}, {{store url=""…""}}, {{media url=""…""}}."
+ID,ID
+Default Title,Default Title
+Action,Action
+Edit,Edit
+Delete,Delete
+Delete the selected tabs?,Delete the selected tabs?
+Enable,Enable
+Disable,Disable
+Drag to reorder,Drag to reorder
+Sort the grid by Sort Order ascending to reorder by dragging.,Sort the grid by Sort Order ascending to reorder by dragging.
+SMCstylus Tab Manager - About,SMCstylus Tab Manager - About
+SMCstylus Tab Manager - Help,SMCstylus Tab Manager - Help
+This tab no longer exists.,This tab no longer exists.
+"Tab ""%1"" has been deleted.","Tab ""%1"" has been deleted."
+Could not delete the tab: %1,Could not delete the tab: %1
+Please select at least one tab.,Please select at least one tab.
+A total of %1 tab(s) have been deleted.,A total of %1 tab(s) have been deleted.
+Could not delete the tabs: %1,Could not delete the tabs: %1
+A total of %1 tab(s) have been updated.,A total of %1 tab(s) have been updated.
+Could not update the tabs: %1,Could not update the tabs: %1
+"Identifier is required and may only contain a-z, 0-9, ""_"" and ""-"".","Identifier is required and may only contain a-z, 0-9, ""_"" and ""-""."
+The identifier may be at most %1 characters long.,The identifier may be at most %1 characters long.
+Choose a valid tab type.,Choose a valid tab type.
+Custom CSS,Custom CSS
+Custom JavaScript,Custom JavaScript
+%1 may be at most %2 characters long.,%1 may be at most %2 characters long.
+Select which theme tab this entry manages.,Select which theme tab this entry manages.
+Select the CMS block to render.,Select the CMS block to render.
+The default-scope title is required (it is the fallback for every store view).,The default-scope title is required (it is the fallback for every store view).
+"Tab ""%1"" has been saved.","Tab ""%1"" has been saved."
+"Another tab already uses the identifier ""%1"".","Another tab already uses the identifier ""%1""."
+Could not save the tab. The error was written to the module log.,Could not save the tab. The error was written to the module log.
+A tab title may be at most %1 characters long.,A tab title may be at most %1 characters long.
+Tab content may be at most %1 characters long.,Tab content may be at most %1 characters long.
+No tabs received.,No tabs received.
+-- Select CMS block --,-- Select CMS block --
+-- Select theme tab --,-- Select theme tab --
+Text / WYSIWYG (supports {{widget}} and {{block}} directives),Text / WYSIWYG (supports {{widget}} and {{block}} directives)
+Details,Details
+More Information,More Information
+Reviews,Reviews
+Tab Manager,Tab Manager
+Manage Tabs,Manage Tabs
+Help,Help
+About,About
+SMCstylus Modules,SMCstylus Modules
+About Page,About Page

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Tab Edit Layout
+ * ============================================================
+ *
+ * Renders the tab edit form (container + classic Data\Form).
+ * The editor handle enables the WYSIWYG assets; the enhancements
+ * block adds collapsible scope fieldsets, type-driven field
+ * visibility and the "Insert attribute" bars.
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Layout
+ * @version   1.2.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="editor"/>
+    <head>
+        <!-- Shared form widgets: collapsible fieldsets, insert-attribute bar, icon picker/browser -->
+        <css src="SMCstylus_MainCore::css/form-widgets.css"/>
+        <!-- Bundled icon font, so a chosen icon previews in the form right away -->
+        <css src="SMCstylus_MainCore::css/remixicon.css"/>
+        <!-- Condition builder styles -->
+        <css src="SMCstylus_TabManager::css/tab-form.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\TabManager\Block\Adminhtml\Tab\Edit"
+                   name="smcstylus_tabmanager_tab_edit"/>
+            <block class="SMCstylus\TabManager\Block\Adminhtml\Tab\Edit\FormEnhancements"
+                   name="smcstylus_tabmanager_form_enhancements"
+                   template="SMCstylus_TabManager::form-enhancements.phtml"/>
+            <block class="SMCstylus\TabManager\Block\Adminhtml\Tab\Edit\ConditionBuilder"
+                   name="smcstylus_tabmanager_condition_builder"
+                   template="SMCstylus_TabManager::condition-builder.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

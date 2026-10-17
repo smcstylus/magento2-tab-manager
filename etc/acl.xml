@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – ACL Configuration
+ * ============================================================
+ *
+ * Defines admin user permissions for the Tab Manager module.
+ *
+ * Appears in:
+ *   System → Permissions → User Roles → Role Resources
+ *
+ * Access levels:
+ *   • root    → full access to all module features
+ *   • tabs    → manage product tabs (grid, edit, save, delete)
+ *   • about   → view the About page
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Security
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+
+                <!-- 🔐 Global SMCstylus Container -->
+                <resource id="SMCstylus_MainCore::root"
+                          title="SMCstylus Modules"
+                          sortOrder="800">
+
+                    <!-- 🗂️ Tab Manager Module -->
+                    <resource id="SMCstylus_TabManager::root"
+                              title="Tab Manager"
+                              sortOrder="920">
+
+                        <!-- 🗂️ Manage product tabs -->
+                        <resource id="SMCstylus_TabManager::tabs"
+                                  title="Manage Product Tabs"
+                                  sortOrder="10"/>
+
+                        <!-- 📖 Help Page -->
+                        <resource id="SMCstylus_TabManager::help"
+                                  title="Help"
+                                  sortOrder="20"/>
+
+                        <!-- ℹ️ About Page -->
+                        <resource id="SMCstylus_TabManager::about"
+                                  title="About Page"
+                                  sortOrder="30"/>
+
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

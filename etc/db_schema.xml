@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Declarative DB Schema
+ * ============================================================
+ *
+ * Tables (mirrors the WP plugin: tabs + per-language rows,
+ * here per-store-view rows):
+ *   • smcstylus_tabmanager_tab        → tab definition (global)
+ *   • smcstylus_tabmanager_tab_store  → per-store title/content
+ *                                       (store_id 0 = default)
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Database
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <table name="smcstylus_tabmanager_tab" resource="default" engine="innodb" comment="SMCstylus Product Tabs">
+        <column xsi:type="smallint" name="tab_id" unsigned="true" nullable="false" identity="true" comment="Tab ID"/>
+        <column xsi:type="varchar" name="identifier" length="120" nullable="false" comment="Tab Identifier (slug)"/>
+        <column xsi:type="varchar" name="type" length="20" nullable="false" default="text" comment="Render Type: text|cms_block|theme"/>
+        <column xsi:type="varchar" name="theme_child" length="120" nullable="false" default="" comment="Theme tab alias in detailed_info group (type=theme)"/>
+        <column xsi:type="varchar" name="cms_block" length="255" nullable="false" default="" comment="CMS Block identifier (type=cms_block)"/>
+        <column xsi:type="int" name="sort_order" unsigned="false" nullable="false" default="10" comment="Sort Order"/>
+        <column xsi:type="smallint" name="is_active" unsigned="true" nullable="false" default="1" comment="Is Active"/>
+        <column xsi:type="varchar" name="icon_class" length="120" nullable="false" default="" comment="Icon CSS class shown before the tab label"/>
+        <column xsi:type="text" name="custom_css" nullable="true" comment="Custom CSS for this tab (all stores)"/>
+        <column xsi:type="text" name="custom_js" nullable="true" comment="Custom JS for this tab (all stores)"/>
+        <column xsi:type="text" name="display_conditions" nullable="true" comment="Display conditions JSON (product rule group); empty = show on every product"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="tab_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_TABMANAGER_TAB_IDENTIFIER">
+            <column name="identifier"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_TABMANAGER_TAB_IS_ACTIVE_SORT_ORDER" indexType="btree">
+            <column name="is_active"/>
+            <column name="sort_order"/>
+        </index>
+    </table>
+
+    <table name="smcstylus_tabmanager_tab_store" resource="default" engine="innodb" comment="SMCstylus Product Tabs Per-Store Content">
+        <column xsi:type="int" name="row_id" unsigned="true" nullable="false" identity="true" comment="Row ID"/>
+        <column xsi:type="smallint" name="tab_id" unsigned="true" nullable="false" comment="Tab ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store View ID (0 = default)"/>
+        <column xsi:type="varchar" name="title" length="255" nullable="false" default="" comment="Tab Title"/>
+        <column xsi:type="longtext" name="content" nullable="true" comment="Tab Content (HTML, Magento directives allowed)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="row_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="SMCSTYLUS_TABMANAGER_TAB_STORE_TAB_ID_STORE_ID">
+            <column name="tab_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign"
+                    referenceId="SMCSTYLUS_TABMANAGER_TAB_STORE_TAB_ID_SMCSTYLUS_TABMANAGER_TAB_TAB_ID"
+                    table="smcstylus_tabmanager_tab_store" column="tab_id"
+                    referenceTable="smcstylus_tabmanager_tab" referenceColumn="tab_id"
+                    onDelete="CASCADE"/>
+        <constraint xsi:type="foreign"
+                    referenceId="SMCSTYLUS_TABMANAGER_TAB_STORE_STORE_ID_STORE_STORE_ID"
+                    table="smcstylus_tabmanager_tab_store" column="store_id"
+                    referenceTable="store" referenceColumn="store_id"
+                    onDelete="CASCADE"/>
+    </table>
+
+</schema>

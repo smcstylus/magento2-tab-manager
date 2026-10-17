@@ -1,0 +1,221 @@
+Tab types,Tab-Typen
+Text / WYSIWYG,Text / WYSIWYG
+"Per-store HTML content that processes Magento directives such as widget, block, store url and media url.","HTML-Inhalt pro Store, der Magento-Direktiven wie widget, block, store url und media url verarbeitet."
+CMS block,CMS-Block
+"Renders a CMS block by identifier, with each store view resolving its own version automatically.",Rendert einen CMS-Block anhand seiner Kennung; jede Store-View löst dabei automatisch ihre eigene Version auf.
+Existing theme tab,Vorhandener Theme-Tab
+"Keep, rename per store or reorder a tab already hardcoded by the theme, such as Description or Reviews.","Einen bereits fest im Theme verankerten Tab wie Beschreibung oder Bewertungen beibehalten, pro Store umbenennen oder neu anordnen."
+Behaviour,Verhalten
+Exclusive mode,Exklusiver Modus
+"As soon as one active tab exists, the product page shows only the tabs defined here, including Porto custom tabs, until the module is disabled.","Sobald ein aktiver Tab existiert, zeigt die Produktseite nur noch die hier definierten Tabs an, einschließlich der Porto-Custom-Tabs, bis das Modul deaktiviert wird."
+Multistore,Multistore
+Each tab has a default scope plus an optional title and content override per store view.,Jeder Tab hat einen Standardbereich sowie optional einen eigenen Titel und Inhalt pro Store-View.
+Create a tab,Tab erstellen
+Add a new tab and give it a default title and sort order.,Fügen Sie einen neuen Tab hinzu und vergeben Sie einen Standardtitel und eine Sortierreihenfolge.
+New tab,Neuer Tab
+Choose its type,Typ wählen
+"Pick Text / WYSIWYG, CMS block, or an existing theme tab to manage.","Wählen Sie Text / WYSIWYG, CMS-Block oder einen vorhandenen Theme-Tab zur Verwaltung."
+Add per-store overrides,Store-spezifische Überschreibungen hinzufügen
+Set a store-specific title or content wherever a store view should differ from the default scope.,"Legen Sie einen Store-spezifischen Titel oder Inhalt fest, wo immer eine Store-View vom Standardbereich abweichen soll."
+Manage and reorder,Verwalten und anordnen
+"Enable, disable and drag tabs into order from the tab grid.","Aktivieren, deaktivieren und ordnen Sie Tabs per Drag & Drop im Tab-Raster an."
+Manage tabs,Tabs verwalten
+Getting started,Erste Schritte
+"Tab Manager lives under `SMCstylus Tools > Tab Manager` in the admin menu, with two screens: **Manage Tabs** and **About**. There is no settings page: the module ships no `system.xml`, so every behaviour is controlled from the tab grid and the tab edit form.","Tab Manager befindet sich im Admin-Menü unter `SMCstylus Tools > Tab Manager` und bietet zwei Seiten: **Tabs verwalten** und **Über**. Eine Konfigurationsseite gibt es nicht: Das Modul liefert keine `system.xml` mit, daher wird das gesamte Verhalten über das Tab-Raster und das Tab-Bearbeitungsformular gesteuert."
+"The module follows an exclusive-mode contract. With no active tab defined, the product page is left exactly as the theme built it. As soon as one active tab exists, the product page shows only the tabs defined in Tab Manager, hiding every other theme or core tab, until the module is disabled or every managed tab is deactivated.","Das Modul folgt dem Prinzip des exklusiven Modus. Ist kein aktiver Tab definiert, bleibt die Produktseite genau so, wie das Theme sie aufgebaut hat. Sobald ein aktiver Tab existiert, zeigt die Produktseite nur noch die in Tab Manager definierten Tabs und blendet alle anderen Theme- oder Core-Tabs aus, bis das Modul deaktiviert oder jeder verwaltete Tab inaktiv gesetzt wird."
+Open `Manage Tabs` and click **Add New Tab**.,Öffnen Sie `Manage Tabs` und klicken Sie auf **Neuen Tab hinzufügen**.
+"Give it an **Identifier** and pick a **Type**: Text / WYSIWYG, CMS Block, or Existing theme tab.","Vergeben Sie eine **Kennung** und wählen Sie einen **Typ**: Text / WYSIWYG, CMS-Block oder Vorhandener Theme-Tab."
+"Fill in the **Default Scope** title and content (or the theme tab / CMS block selector, depending on type), set **Status** to Active, and save.","Füllen Sie Titel und Inhalt im **Standardbereich** aus (bzw. je nach Typ die Auswahl für Theme-Tab / CMS-Block), setzen Sie **Status** auf Aktiv und speichern Sie."
+Saving the first active tab switches exclusive mode on immediately for every store view. Build and check the tab before setting **Status** to Active if the storefront must not change yet.,"Das Speichern des ersten aktiven Tabs schaltet den exklusiven Modus sofort für jede Store-View ein. Erstellen und prüfen Sie den Tab, bevor Sie **Status** auf Aktiv setzen, falls sich die Storefront noch nicht ändern darf."
+"Every managed tab is one of three types, chosen in the **Type** field. Switching type does not clear the other fields, so the same tab can be repurposed without retyping the identifier or sort order.","Jeder verwaltete Tab gehört zu einem von drei Typen, die im Feld **Typ** gewählt werden. Ein Typwechsel leert die anderen Felder nicht, sodass derselbe Tab umfunktioniert werden kann, ohne Kennung oder Sortierreihenfolge neu einzugeben."
+Type,Typ
+What it renders,Was gerendert wird
+Typical use,Typische Verwendung
+"The stored HTML, filtered through the CMS block template filter, so `{{widget}}`, `{{block}}`, `{{store url=""…""}}` and `{{media url=""…""}}` all work.","Das gespeicherte HTML, gefiltert durch den Template-Filter für CMS-Blöcke, sodass `{{widget}}`, `{{block}}`, `{{store url=""…""}}` und `{{media url=""…""}}` funktionieren."
+Free-form tab content authored directly in the admin.,"Frei gestalteter Tab-Inhalt, direkt im Admin erstellt."
+`Magento\\Cms\\Block\\BlockByIdentifier` for the chosen identifier; Magento resolves the store-specific version natively.,`Magento\\Cms\\Block\\BlockByIdentifier` für die gewählte Kennung; Magento löst die Store-spezifische Version nativ auf.
+"Content already maintained as a CMS block, or shared with other parts of the site.","Inhalt, der bereits als CMS-Block gepflegt oder mit anderen Teilen der Website geteilt wird."
+"Whatever block already fills that slot — Description, Reviews, an attachments tab — rendered through a proxy so it can be renamed or moved.","Der Block, der diesen Platz bereits belegt — Beschreibung, Bewertungen, ein Anhänge-Tab —, gerendert über einen Proxy, damit er umbenannt oder verschoben werden kann."
+"Reordering or renaming a tab the theme hardcodes, without touching its own logic.","Einen fest im Theme verankerten Tab neu anordnen oder umbenennen, ohne dessen eigene Logik anzutasten."
+"A tab is only rendered when its type has what it needs: a Text tab needs a title and content, a CMS Block tab needs an identifier and a title, a theme tab needs a **Theme Tab** selection. A tab missing any of that is silently skipped, even when marked Active.","Ein Tab wird nur gerendert, wenn sein Typ alles Nötige hat: Ein Text-Tab braucht Titel und Inhalt, ein CMS-Block-Tab eine Kennung und einen Titel, ein Theme-Tab eine Auswahl unter **Theme-Tab**. Fehlt etwas davon, wird der Tab stillschweigend übersprungen, auch wenn er als Aktiv markiert ist."
+Tab settings reference,Referenz der Tab-Einstellungen
+"These are the fields on the tab edit form, exactly as labelled there.","Dies sind die Felder des Tab-Bearbeitungsformulars, genau so beschriftet wie dort."
+Field,Feld
+What it controls,Was es steuert
+Required,Pflichtfeld
+Identifier,Kennung
+"Unique slug: a-z, 0-9, `_` and `-`. Builds the tab's element id and CSS selector.","Eindeutiger Slug: a-z, 0-9, `_` und `-`. Daraus werden Element-ID und CSS-Selektor des Tabs gebildet."
+Always,Immer
+"Text / WYSIWYG, CMS Block, or Existing theme tab.","Text / WYSIWYG, CMS-Block oder Vorhandener Theme-Tab."
+Theme Tab,Theme-Tab
+"Alias of the existing theme/core tab this entry manages, detected from the theme layout.","Alias des vorhandenen Theme-/Core-Tabs, den dieser Eintrag verwaltet, erkannt aus dem Theme-Layout."
+Type = Existing theme tab,Typ = Vorhandener Theme-Tab
+Identifier of the CMS block to render.,Kennung des zu rendernden CMS-Blocks.
+Type = CMS Block,Typ = CMS-Block
+Icon CSS class,Icon-CSS-Klasse
+"Class shown before the tab label. The bundled Remix Icon set works (`ri-file-text-line`), and so does any icon font the theme already loads.","Klasse, die vor der Tab-Beschriftung angezeigt wird. Das mitgelieferte Remix-Icon-Set funktioniert (`ri-file-text-line`), ebenso jede Icon-Schrift, die das Theme bereits lädt."
+"Optional, any type","Optional, jeder Typ"
+Sort Order,Sortierreihenfolge
+"Position among the shown tabs, ascending. Rewritten in steps of 10 whenever the grid is reordered by drag and drop.","Position unter den angezeigten Tabs, aufsteigend. Wird in 10er-Schritten neu geschrieben, sobald das Raster per Drag & Drop neu angeordnet wird."
+Status,Status
+Active or Inactive. At least one active tab turns exclusive mode on for every store view.,Aktiv oder Inaktiv. Mindestens ein aktiver Tab schaltet den exklusiven Modus für jede Store-View ein.
+"Printed once inside a `<style>` tag on every product page where this tab is shown. All store views, no `<style>` tags in the field itself.","Wird einmal innerhalb eines `<style>`-Tags auf jeder Produktseite ausgegeben, auf der dieser Tab angezeigt wird. Gilt für alle Store-Views; keine `<style>`-Tags im Feld selbst."
+Optional,Optional
+JavaScript,JavaScript
+"Printed once inside a `<script>` tag on the same pages. All store views, no `<script>` tags in the field itself.",Wird einmal innerhalb eines `<script>`-Tags auf denselben Seiten ausgegeben. Gilt für alle Store-Views; keine `<script>`-Tags im Feld selbst.
+Tab Title (per scope),Tab-Titel (pro Bereich)
+Store-specific title. **Default Scope** is the fallback used by every store view that leaves its own title empty.,"Store-spezifischer Titel. **Standardbereich** ist der Fallback für jede Store-View, die ihren eigenen Titel leer lässt."
+Text/CMS Block: required at Default Scope. Theme tab: optional rename.,Text/CMS-Block: im Standardbereich erforderlich. Theme-Tab: optionale Umbenennung.
+Content (per scope),Inhalt (pro Bereich)
+"WYSIWYG body, used only by Text tabs. Magento directives are processed.","WYSIWYG-Inhalt, nur von Text-Tabs verwendet. Magento-Direktiven werden verarbeitet."
+Text tabs only,Nur Text-Tabs
+Display conditions,Anzeigebedingungen
+"Every tab can be limited to some products. Under **Display conditions**, choose **Show only when it matches the rules below**, then **Match ALL rules** or **Match ANY rule**, and add rules with **+ Add rule**.","Jeder Tab kann auf bestimmte Produkte beschränkt werden. Wählen Sie unter **Anzeigebedingungen** die Option **Nur anzeigen, wenn die folgenden Regeln zutreffen**, dann **Alle Regeln erfüllen** oder **Mindestens eine Regel erfüllen**, und fügen Sie Regeln mit **+ Regel hinzufügen** hinzu."
+Compared with,Verglichen mit
+Category,Kategorie
+"The categories the product is assigned to, by id.","Die Kategorien, denen das Produkt zugeordnet ist, nach ID."
+Attribute,Attribut
+"The chosen attribute: its stored value, and for dropdowns also the option label.",Das gewählte Attribut: sein gespeicherter Wert und bei Dropdowns zusätzlich die Optionsbezeichnung.
+Product type,Produkttyp
+"simple, configurable, bundle and the other Magento product types.","simple, configurable, bundle und die übrigen Magento-Produkttypen."
+SKU,SKU
+The product SKU.,Die SKU des Produkts.
+Product ID,Produkt-ID
+The product id.,Die ID des Produkts.
+Customer group,Kundengruppe
+The visitor's customer group; NOT LOGGED IN for guests.,Die Kundengruppe des Besuchers; NICHT ANGEMELDET für Gäste.
+"Operators: **is any of**, **is none of**, **equals**, **does not equal**, **contains**, **has a value**, **has no value**. Comparisons ignore case. A rule left without a value, or an Attribute rule without an attribute, is dropped when the tab is saved.","Operatoren: **ist eines von**, **ist keines von**, **ist gleich**, **ist ungleich**, **enthält**, **hat einen Wert**, **hat keinen Wert**. Bei Vergleichen wird die Groß-/Kleinschreibung ignoriert. Eine Regel ohne Wert oder eine Attribut-Regel ohne Attribut wird beim Speichern des Tabs verworfen."
+A product that matches no managed tab keeps the theme's own tabs. Customer-group rules are safe with the full page cache: Magento caches a separate page per customer group.,"Ein Produkt, auf das kein verwalteter Tab zutrifft, behält die eigenen Tabs des Themes. Kundengruppen-Regeln sind mit dem Full Page Cache sicher: Magento speichert pro Kundengruppe eine eigene Seite im Cache."
+Reordering and mass actions,Neuordnung und Massenaktionen
+"The **Manage Tabs** grid sorts by **Sort Order** ascending by default. The Sort Order column carries a drag handle, and dragging a row rewrites every visible tab's order in steps of 10 (10, 20, 30, …), leaving room to slot a tab in between later without renumbering everything.","Das Raster **Tabs verwalten** sortiert standardmäßig aufsteigend nach **Sortierreihenfolge**. Die Spalte Sortierreihenfolge hat einen Ziehgriff; das Ziehen einer Zeile schreibt die Reihenfolge aller sichtbaren Tabs in 10er-Schritten neu (10, 20, 30, …), sodass später Platz bleibt, um einen Tab dazwischen einzufügen, ohne alles neu zu nummerieren."
+"Drag and drop only works while the grid is sorted by **Sort Order** ascending. Sorting by any other column disables it with the message ""Sort the grid by Sort Order ascending to reorder by dragging.""","Drag & Drop funktioniert nur, solange das Raster aufsteigend nach **Sortierreihenfolge** sortiert ist. Die Sortierung nach einer anderen Spalte deaktiviert es mit der Meldung ""Sortieren Sie das Raster aufsteigend nach Sortierreihenfolge, um per Drag & Drop neu anzuordnen."""
+"The grid has no filter row or saved filter state by design: a shop has a handful of tabs, they fit on one page, and a hidden filter would make the drag ordering meaningless. Selecting rows and using the mass action dropdown offers **Delete**, **Enable** and **Disable**.","Das Raster hat bewusst keine Filterzeile und keinen gespeicherten Filterstatus: Ein Shop hat nur eine Handvoll Tabs, sie passen auf eine Seite, und ein versteckter Filter würde die Drag-&-Drop-Reihenfolge bedeutungslos machen. Nach Auswahl von Zeilen bietet das Massenaktions-Dropdown **Löschen**, **Aktivieren** und **Deaktivieren**."
+Directives inside tab content,Direktiven im Tab-Inhalt
+"Three blocks fill gaps Magento's own directives do not cover. They work inside any Text tab, CMS block or CMS page, through the native `{{block}}` directive.","Drei Blöcke schließen Lücken, die Magentos eigene Direktiven nicht abdecken. Sie funktionieren in jedem Text-Tab, CMS-Block und jeder CMS-Seite über die native `{{block}}`-Direktive."
+One product attribute,Ein Produktattribut
+"`code` may list several comma-separated attribute codes; the first one with a value wins, so one tab can serve product families that store the same fact under different attributes. `default`, `prefix` and `suffix` are optional. Output follows the attribute's own front-end configuration: HTML-allowed attributes print as markup, everything else is escaped.","`code` kann mehrere kommagetrennte Attributcodes enthalten; der erste mit einem Wert gewinnt, sodass ein Tab Produktfamilien bedienen kann, die dieselbe Angabe in unterschiedlichen Attributen speichern. `default`, `prefix` und `suffix` sind optional. Die Ausgabe folgt der Frontend-Konfiguration des Attributs: Attribute mit erlaubtem HTML werden als Markup ausgegeben, alles andere wird escaped."
+Conditional CMS block,Bedingter CMS-Block
+"Rules are separated by `;`, the first match wins. A condition is an attribute code, optionally negated with `!`; it counts as true when the attribute has a value other than empty, `0` or ""No"". `default` names the CMS block identifier to use when nothing matches.","Regeln werden durch `;` getrennt, der erste Treffer gewinnt. Eine Bedingung ist ein Attributcode, optional mit `!` negiert; sie gilt als wahr, wenn das Attribut einen anderen Wert als leer, `0` oder ""No"" hat. `default` gibt die Kennung des CMS-Blocks an, der verwendet wird, wenn nichts zutrifft."
+Product attachments,Produktanhänge
+"Renders the current product's Amasty Product Attachment files, with a heading printed only when there is at least one file. Renders nothing when the product has none, when the attachment module is unavailable, or outside a product page.","Rendert die Amasty-Product-Attachment-Dateien des aktuellen Produkts, mit einer Überschrift, die nur ausgegeben wird, wenn mindestens eine Datei vorhanden ist. Gibt nichts aus, wenn das Produkt keine hat, wenn das Anhangsmodul nicht verfügbar ist oder außerhalb einer Produktseite."
+How it interacts with the theme,Zusammenspiel mit dem Theme
+"An observer on `layout_generate_blocks_after` runs once the product page layout is built. It looks for the `product.info.details` block and, once at least one active tab exists, hides every theme/core tab in its `detailed_info` group that Tab Manager does not manage, injects the managed tabs, and reorders everything by **Sort Order**. No code is removed: disabling the module, or deactivating every tab, hands the page straight back to the theme.","Ein Observer auf `layout_generate_blocks_after` läuft, sobald das Layout der Produktseite aufgebaut ist. Er sucht den Block `product.info.details` und blendet, sobald mindestens ein aktiver Tab existiert, jeden Theme-/Core-Tab in dessen Gruppe `detailed_info` aus, den Tab Manager nicht verwaltet, fügt die verwalteten Tabs ein und ordnet alles nach **Sortierreihenfolge**. Es wird kein Code entfernt: Das Deaktivieren des Moduls oder aller Tabs gibt die Seite direkt an das Theme zurück."
+"An **Existing theme tab** entry does not re-render the theme's block: the original block is detached from its layout position and re-attached through `SMCstylus\\TabManager\\Block\\ThemeTabProxy`, so a tab like Reviews keeps its own pagination and form while still being movable to any position.","Ein Eintrag vom Typ **Vorhandener Theme-Tab** rendert den Block des Themes nicht neu: Der Originalblock wird von seiner Layout-Position gelöst und über `SMCstylus\\TabManager\\Block\\ThemeTabProxy` wieder eingehängt, sodass ein Tab wie Bewertungen seine eigene Paginierung und sein Formular behält und trotzdem an jede Position verschoben werden kann."
+"Custom CSS and JS from the tabs shown on a page are collected once and attached to the first of these containers that exists in the layout: `head.additional`, `content`, `before.body.end`. The bundled Remix Icon stylesheet is only loaded when a tab on the page actually uses one of its classes.","Eigenes CSS und JS der auf einer Seite angezeigten Tabs wird einmal gesammelt und an den ersten dieser Container angehängt, der im Layout existiert: `head.additional`, `content`, `before.body.end`. Das mitgelieferte Remix-Icon-Stylesheet wird nur geladen, wenn ein Tab auf der Seite tatsächlich eine seiner Klassen verwendet."
+"On a Porto theme, a plugin on `Smartwave\\Porto\\Helper\\Customtabs::getCustomTabs()` empties Porto's own custom CMS/attribute tabs while Tab Manager is actively managing tabs, so the exclusive-mode contract holds even for tabs Porto renders outside the `detailed_info` group. This plugin targets Porto specifically; on a non-Porto theme the rest of the module still works unchanged.","Bei einem Porto-Theme leert ein Plugin auf `Smartwave\\Porto\\Helper\\Customtabs::getCustomTabs()` Portos eigene CMS-/Attribut-Tabs, solange Tab Manager aktiv Tabs verwaltet, sodass der exklusive Modus auch für Tabs gilt, die Porto außerhalb der Gruppe `detailed_info` rendert. Dieses Plugin zielt speziell auf Porto; bei einem anderen Theme funktioniert der Rest des Moduls unverändert."
+Multiple store views,Mehrere Store-Views
+"Every tab has one global definition — identifier, type, sort order, status, icon, custom CSS/JS — plus a set of per-scope title/content rows, one per store view plus **Default Scope** (store 0). A store view that leaves its title and content empty falls back to Default Scope automatically; saving both empty on a store view removes that override entirely rather than storing blank values.","Jeder Tab hat eine globale Definition — Kennung, Typ, Sortierreihenfolge, Status, Icon, eigenes CSS/JS — sowie Titel-/Inhaltszeilen pro Bereich: eine pro Store-View plus **Standardbereich** (Store 0). Eine Store-View, die Titel und Inhalt leer lässt, greift automatisch auf den Standardbereich zurück; werden beide in einer Store-View leer gespeichert, wird diese Überschreibung vollständig entfernt, statt leere Werte zu speichern."
+"For an **Existing theme tab**, the per-scope title is an optional rename: leaving it empty keeps the theme's own label for that store view. For CMS Block tabs, the block content itself is resolved per store view by Magento's own CMS block storage; only the title comes from Tab Manager's scope rows.","Bei einem Eintrag vom Typ **Vorhandener Theme-Tab** ist der Titel pro Bereich eine optionale Umbenennung: Bleibt er leer, behält die Store-View die eigene Beschriftung des Themes. Bei CMS-Block-Tabs wird der Blockinhalt selbst von Magentos eigener CMS-Block-Verwaltung pro Store-View aufgelöst; nur der Titel stammt aus den Bereichszeilen von Tab Manager."
+Troubleshooting,Fehlerbehebung
+Symptom,Symptom
+Cause and fix,Ursache und Lösung
+Product page still shows the original theme tabs,Die Produktseite zeigt weiterhin die ursprünglichen Theme-Tabs
+No tab is Active yet. Exclusive mode only turns on once at least one managed tab is Active; until then the module changes nothing.,"Noch kein Tab ist aktiv. Der exklusive Modus wird erst eingeschaltet, wenn mindestens ein verwalteter Tab aktiv ist; bis dahin ändert das Modul nichts."
+A tab is Active but missing from the storefront,"Ein Tab ist aktiv, fehlt aber in der Storefront"
+"Its type is missing what it needs: a Text tab needs a title and content on the resolved scope, a CMS Block tab needs an identifier and a title, a theme tab needs a Theme Tab selection that actually exists on that page.","Seinem Typ fehlt etwas Nötiges: Ein Text-Tab braucht Titel und Inhalt im aufgelösten Bereich, ein CMS-Block-Tab eine Kennung und einen Titel, ein Theme-Tab eine Theme-Tab-Auswahl, die auf dieser Seite tatsächlich existiert."
+A tab shows on some products only,Ein Tab erscheint nur bei einigen Produkten
+"Its display conditions exclude the others. Open the tab, check **Display conditions**, or choose **Show on every product**.",Seine Anzeigebedingungen schließen die anderen aus. Öffnen Sie den Tab und prüfen Sie **Anzeigebedingungen** oder wählen Sie **Bei jedem Produkt anzeigen**.
+Editing a tab does not change the storefront,Die Bearbeitung eines Tabs ändert die Storefront nicht
+"The product page is served from full page cache. Tab Manager has no cache tags of its own, so a tab edit does not invalidate it automatically; flush the cache after saving.","Die Produktseite wird aus dem Full Page Cache ausgeliefert. Tab Manager hat keine eigenen Cache-Tags, daher wird der Cache bei einer Tab-Änderung nicht automatisch invalidiert; leeren Sie den Cache nach dem Speichern."
+Custom CSS/JS from a tab never appears on the page,Eigenes CSS/JS eines Tabs erscheint nie auf der Seite
+"None of `head.additional`, `content` or `before.body.end` exist in the theme's layout for that page, so the assets block has nowhere to attach and is silently skipped.","Keiner der Container `head.additional`, `content` oder `before.body.end` existiert im Theme-Layout dieser Seite, daher kann der Asset-Block nirgends angehängt werden und wird stillschweigend übersprungen."
+Porto's own custom tabs still show next to managed tabs,Portos eigene Custom-Tabs erscheinen weiterhin neben den verwalteten Tabs
+"The suppression plugin only targets `Smartwave\\Porto\\Helper\\Customtabs`. On a non-Porto theme it has no effect; on Porto, check that at least one managed tab is Active.","Das Unterdrückungs-Plugin zielt nur auf `Smartwave\\Porto\\Helper\\Customtabs`. Bei einem anderen Theme hat es keine Wirkung; prüfen Sie bei Porto, ob mindestens ein verwalteter Tab aktiv ist."
+Drag and drop does not reorder the grid,Drag & Drop ordnet das Raster nicht neu an
+The grid must be sorted by Sort Order ascending; any other sort disables dragging.,Das Raster muss aufsteigend nach Sortierreihenfolge sortiert sein; jede andere Sortierung deaktiviert das Ziehen.
+Save fails with an identifier error,Speichern schlägt mit einem Kennungsfehler fehl
+"Identifier accepts only a-z, 0-9, `_` and `-`, and must be unique across all tabs (enforced by a database constraint as well as the form validation).","Die Kennung akzeptiert nur a-z, 0-9, `_` und `-` und muss über alle Tabs hinweg eindeutig sein (erzwungen durch einen Datenbank-Constraint sowie durch die Formularvalidierung)."
+"""Manage Tabs"" or ""About"" is missing from the menu","""Tabs verwalten"" oder ""Über"" fehlt im Menü"
+The signed-in admin role lacks the `SMCstylus_TabManager::tabs` or `SMCstylus_TabManager::about` ACL resource. Grant it under System > Permissions > User Roles.,Der Rolle des angemeldeten Admins fehlt die ACL-Ressource `SMCstylus_TabManager::tabs` oder `SMCstylus_TabManager::about`. Erteilen Sie sie unter System > Berechtigungen > Benutzerrollen.
+Manage Product Tabs,Produkt-Tabs verwalten
+Add New Tab,Neuen Tab hinzufügen
+Save Tab,Tab speichern
+Save and Continue Edit,Speichern und weiter bearbeiten
+"Edit Tab ""%1""","Tab ""%1"" bearbeiten"
+New Tab,Neuer Tab
+is any of,ist eines von
+is none of,ist keines von
+equals,ist gleich
+does not equal,ist ungleich
+contains,enthält
+has a value,hat einen Wert
+has no value,hat keinen Wert
+Show on every product,Bei jedem Produkt anzeigen
+Show only when it matches the rules below,"Nur anzeigen, wenn die folgenden Regeln zutreffen"
+Match ALL rules,Alle Regeln erfüllen
+Match ANY rule,Mindestens eine Regel erfüllen
++ Add rule,+ Regel hinzufügen
+Remove,Entfernen
+— attribute —,— Attribut —
+value,Wert
+comma-separated,kommagetrennt
+Tab Settings,Tab-Einstellungen
+"Unique slug: a-z, 0-9, ""_"" and ""-"" (e.g. ""installation"", ""faq"").","Eindeutiger Slug: a-z, 0-9, ""_"" und ""-"" (z. B. ""installation"", ""faq"")."
+Text uses the per-store content below. CMS Block ignores content. Existing theme tab keeps the theme output and only renames/reorders it.,Text verwendet den Store-spezifischen Inhalt unten. CMS-Block ignoriert den Inhalt. Vorhandener Theme-Tab behält die Theme-Ausgabe bei und benennt sie nur um bzw. ordnet sie neu an.
+"Only for type ""Existing theme tab"": the hardcoded theme/core tab this entry manages.","Nur für Typ ""Vorhandener Theme-Tab"": der fest verankerte Theme-/Core-Tab, den dieser Eintrag verwaltet."
+CMS Block,CMS-Block
+"Only for type ""CMS Block"": the block identifier; Magento serves each store its own block version.","Nur für Typ ""CMS-Block"": die Block-Kennung; Magento liefert jedem Store seine eigene Blockversion."
+"Optional icon shown before the tab label — use ""Browse all icons"" to pick one by sight. Remix Icon ships with this module (e.g. <code>ri-file-text-line</code>); the icon fonts the theme already loads can be used too. Works for theme tabs as well, keeping their original label.","Optionales Icon vor der Tab-Beschriftung — mit ""Browse all icons"" können Sie eines visuell auswählen. Remix Icon ist im Modul enthalten (z. B. <code>ri-file-text-line</code>); auch die Icon-Schriften, die das Theme bereits lädt, können verwendet werden. Funktioniert auch bei Theme-Tabs, deren ursprüngliche Beschriftung erhalten bleibt."
+Active,Aktiv
+Inactive,Inaktiv
+Display Conditions,Anzeigebedingungen
+Show this tab,Diesen Tab anzeigen
+"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Belassen Sie ""Bei jedem Produkt anzeigen"", um den Tab immer anzuzeigen. Wechseln Sie zu Regeln, um ihn einzuschränken — z. B. einen Rechner nur in Stein-Kategorien anzeigen, nicht bei Zubehör. Ein Produkt, auf das kein angezeigter Tab zutrifft, behält die eigenen Tabs des Themes."
+Custom CSS / JS (all store views),Eigenes CSS / JS (alle Store-Views)
+CSS,CSS
+Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.,"Wird innerhalb eines &lt;style&gt;-Tags auf Produktseiten ausgegeben, auf denen dieser Tab angezeigt wird. Ohne &lt;style&gt;-Tags — nur CSS."
+Rendered inside a &lt;script&gt; tag on product pages where this tab is shown. Without &lt;script&gt; tags — JS only.,"Wird innerhalb eines &lt;script&gt;-Tags auf Produktseiten ausgegeben, auf denen dieser Tab angezeigt wird. Ohne &lt;script&gt;-Tags — nur JS."
+Default Scope (fallback for all store views),Standardbereich (Fallback für alle Store-Views)
+Store View: %1,Store-View: %1
+Tab Title,Tab-Titel
+Required for Text/CMS tabs; optional rename for theme tabs.,Erforderlich für Text-/CMS-Tabs; optionale Umbenennung für Theme-Tabs.
+Leave empty to fall back to the default scope.,"Leer lassen, um auf den Standardbereich zurückzugreifen."
+Content,Inhalt
+"Only used by Text tabs. Magento directives are processed: {{widget ...}}, {{block ...}}, {{store url=""…""}}, {{media url=""…""}}.","Nur von Text-Tabs verwendet. Magento-Direktiven werden verarbeitet: {{widget ...}}, {{block ...}}, {{store url=""…""}}, {{media url=""…""}}."
+ID,ID
+Default Title,Standardtitel
+Action,Aktion
+Edit,Bearbeiten
+Delete,Löschen
+Delete the selected tabs?,Ausgewählte Tabs löschen?
+Enable,Aktivieren
+Disable,Deaktivieren
+Drag to reorder,Ziehen zum Neuordnen
+Sort the grid by Sort Order ascending to reorder by dragging.,"Sortieren Sie das Raster aufsteigend nach Sortierreihenfolge, um per Drag & Drop neu anzuordnen."
+SMCstylus Tab Manager - About,SMCstylus Tab Manager - Über
+SMCstylus Tab Manager - Help,SMCstylus Tab Manager - Hilfe
+This tab no longer exists.,Dieser Tab existiert nicht mehr.
+"Tab ""%1"" has been deleted.","Tab ""%1"" wurde gelöscht."
+Could not delete the tab: %1,Der Tab konnte nicht gelöscht werden: %1
+Please select at least one tab.,Bitte wählen Sie mindestens einen Tab aus.
+A total of %1 tab(s) have been deleted.,Insgesamt wurden %1 Tab(s) gelöscht.
+Could not delete the tabs: %1,Die Tabs konnten nicht gelöscht werden: %1
+A total of %1 tab(s) have been updated.,Insgesamt wurden %1 Tab(s) aktualisiert.
+Could not update the tabs: %1,Die Tabs konnten nicht aktualisiert werden: %1
+"Identifier is required and may only contain a-z, 0-9, ""_"" and ""-"".","Die Kennung ist erforderlich und darf nur a-z, 0-9, ""_"" und ""-"" enthalten."
+The identifier may be at most %1 characters long.,Die Kennung darf höchstens %1 Zeichen lang sein.
+Choose a valid tab type.,Wählen Sie einen gültigen Tab-Typ.
+Custom CSS,Eigenes CSS
+Custom JavaScript,Eigenes JavaScript
+%1 may be at most %2 characters long.,%1 darf höchstens %2 Zeichen lang sein.
+Select which theme tab this entry manages.,"Wählen Sie aus, welchen Theme-Tab dieser Eintrag verwaltet."
+Select the CMS block to render.,Wählen Sie den zu rendernden CMS-Block aus.
+The default-scope title is required (it is the fallback for every store view).,Der Titel im Standardbereich ist erforderlich (er dient als Fallback für jede Store-View).
+"Tab ""%1"" has been saved.","Tab ""%1"" wurde gespeichert."
+"Another tab already uses the identifier ""%1"".","Ein anderer Tab verwendet bereits die Kennung ""%1""."
+Could not save the tab. The error was written to the module log.,Der Tab konnte nicht gespeichert werden. Der Fehler wurde in das Modul-Log geschrieben.
+A tab title may be at most %1 characters long.,Ein Tab-Titel darf höchstens %1 Zeichen lang sein.
+Tab content may be at most %1 characters long.,Der Tab-Inhalt darf höchstens %1 Zeichen lang sein.
+No tabs received.,Keine Tabs empfangen.
+-- Select CMS block --,-- CMS-Block auswählen --
+-- Select theme tab --,-- Theme-Tab auswählen --
+Text / WYSIWYG (supports {{widget}} and {{block}} directives),Text / WYSIWYG (unterstützt {{widget}}- und {{block}}-Direktiven)
+Details,Details
+More Information,Weitere Informationen
+Reviews,Bewertungen
+Tab Manager,Tab Manager
+Manage Tabs,Tabs verwalten
+Help,Hilfe
+About,Über
+SMCstylus Modules,SMCstylus Module
+About Page,Info-Seite

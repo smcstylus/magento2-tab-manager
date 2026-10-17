@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Admin Menu Configuration
+ * ============================================================
+ *
+ * Integrates the Tab Manager module into the SMCstylus Tools
+ * menu (provided by SMCstylus_MainCore).
+ *
+ * Menu Structure:
+ *  • Tab Manager (non-clickable section)
+ *      ├ Manage Tabs (product tab grid)
+ *      └ About (module documentation/info)
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Configuration
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+
+    <menu>
+
+        <!-- ==================================================== -->
+        <!-- 📂 Root Section: Tab Manager                         -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_TabManager::section"
+             title="Tab Manager"
+             module="SMCstylus_TabManager"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="140"
+             resource="Magento_Backend::admin" />
+
+        <!-- ==================================================== -->
+        <!-- 🗂️ Manage Tabs (clickable item)                      -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_TabManager::tabs"
+             title="Manage Tabs"
+             module="SMCstylus_TabManager"
+             parent="SMCstylus_TabManager::section"
+             action="smctabmanager/tab/index"
+             sortOrder="141"
+             resource="SMCstylus_TabManager::tabs" />
+
+        <!-- ==================================================== -->
+        <!-- 📖 Help Page (clickable item)                        -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_TabManager::help"
+             title="Help"
+             module="SMCstylus_TabManager"
+             parent="SMCstylus_TabManager::section"
+             action="smctabmanager/help/index"
+             sortOrder="142"
+             resource="SMCstylus_TabManager::help" />
+
+        <!-- ==================================================== -->
+        <!-- 🧾 About Page (clickable item)                       -->
+        <!-- ==================================================== -->
+        <add id="SMCstylus_TabManager::about"
+             title="About"
+             module="SMCstylus_TabManager"
+             parent="SMCstylus_TabManager::section"
+             action="smctabmanager/about/index"
+             sortOrder="143"
+             resource="SMCstylus_TabManager::about" />
+
+    </menu>
+</config>

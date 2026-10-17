@@ -1,0 +1,221 @@
+Tab types,Tipuri de taburi
+Text / WYSIWYG,Text / WYSIWYG
+"Per-store HTML content that processes Magento directives such as widget, block, store url and media url.","Conținut HTML per magazin care procesează directive Magento precum widget, block, store url și media url."
+CMS block,Bloc CMS
+"Renders a CMS block by identifier, with each store view resolving its own version automatically.",Afișează un bloc CMS după identificator; fiecare vizualizare de magazin își rezolvă automat propria versiune.
+Existing theme tab,Tab existent din temă
+"Keep, rename per store or reorder a tab already hardcoded by the theme, such as Description or Reviews.","Păstrează, redenumește per magazin sau reordonează un tab deja definit fix de temă, precum Descriere sau Recenzii."
+Behaviour,Comportament
+Exclusive mode,Mod exclusiv
+"As soon as one active tab exists, the product page shows only the tabs defined here, including Porto custom tabs, until the module is disabled.","Imediat ce există un tab activ, pagina de produs afișează doar taburile definite aici (regula se aplică și taburilor personalizate Porto), până la dezactivarea modulului."
+Multistore,Multistore
+Each tab has a default scope plus an optional title and content override per store view.,"Fiecare tab are un domeniu implicit, plus titlu și conținut opționale suprascrise per vizualizare de magazin."
+Create a tab,Creează un tab
+Add a new tab and give it a default title and sort order.,Adaugă un tab nou și stabilește-i titlul implicit și ordinea de sortare.
+New tab,Tab nou
+Choose its type,Alege-i tipul
+"Pick Text / WYSIWYG, CMS block, or an existing theme tab to manage.","Alege Text / WYSIWYG, Bloc CMS sau un tab existent din temă pe care să-l gestionezi."
+Add per-store overrides,Adaugă suprascrieri per magazin
+Set a store-specific title or content wherever a store view should differ from the default scope.,Setează un titlu sau un conținut specific magazinului oriunde o vizualizare de magazin trebuie să difere de domeniul implicit.
+Manage and reorder,Gestionează și reordonează
+"Enable, disable and drag tabs into order from the tab grid.","Activează, dezactivează și trage taburile în ordinea dorită din grila de taburi."
+Manage tabs,Gestionează taburile
+Getting started,Primii pași
+"Tab Manager lives under `SMCstylus Tools > Tab Manager` in the admin menu, with two screens: **Manage Tabs** and **About**. There is no settings page: the module ships no `system.xml`, so every behaviour is controlled from the tab grid and the tab edit form.","Tab Manager se află în meniul de administrare la `SMCstylus Tools > Tab Manager`, cu două ecrane: **Gestionare taburi** și **Despre**. Nu există pagină de setări: modulul nu include `system.xml`, așa că tot comportamentul se controlează din grila de taburi și din formularul de editare a tabului."
+"The module follows an exclusive-mode contract. With no active tab defined, the product page is left exactly as the theme built it. As soon as one active tab exists, the product page shows only the tabs defined in Tab Manager, hiding every other theme or core tab, until the module is disabled or every managed tab is deactivated.","Modulul respectă un contract de mod exclusiv. Fără niciun tab activ definit, pagina de produs rămâne exact cum a construit-o tema. Imediat ce există un tab activ, pagina de produs afișează doar taburile definite în Tab Manager și ascunde orice alt tab al temei sau din core, până când modulul este dezactivat sau toate taburile gestionate sunt dezactivate."
+Open `Manage Tabs` and click **Add New Tab**.,Deschide `Manage Tabs` și apasă **Adaugă tab nou**.
+"Give it an **Identifier** and pick a **Type**: Text / WYSIWYG, CMS Block, or Existing theme tab.","Dă-i un **Identificator** și alege un **Tip**: Text / WYSIWYG, Bloc CMS sau Tab existent din temă."
+"Fill in the **Default Scope** title and content (or the theme tab / CMS block selector, depending on type), set **Status** to Active, and save.","Completează titlul și conținutul pentru **Domeniu implicit** (sau selectorul de tab din temă / bloc CMS, în funcție de tip), setează **Stare** la Activ și salvează."
+Saving the first active tab switches exclusive mode on immediately for every store view. Build and check the tab before setting **Status** to Active if the storefront must not change yet.,Salvarea primului tab activ pornește imediat modul exclusiv pentru toate vizualizările de magazin. Construiește și verifică tabul înainte de a seta **Stare** la Activ dacă magazinul nu trebuie să se schimbe încă.
+"Every managed tab is one of three types, chosen in the **Type** field. Switching type does not clear the other fields, so the same tab can be repurposed without retyping the identifier or sort order.","Fiecare tab gestionat are unul dintre cele trei tipuri, ales în câmpul **Tip**. Schimbarea tipului nu golește celelalte câmpuri, deci același tab poate fi refolosit fără a reintroduce identificatorul sau ordinea de sortare."
+Type,Tip
+What it renders,Ce afișează
+Typical use,Utilizare tipică
+"The stored HTML, filtered through the CMS block template filter, so `{{widget}}`, `{{block}}`, `{{store url=""…""}}` and `{{media url=""…""}}` all work.","HTML-ul salvat, filtrat prin filtrul de șabloane al blocurilor CMS, astfel încât `{{widget}}`, `{{block}}`, `{{store url=""…""}}` și `{{media url=""…""}}` funcționează toate."
+Free-form tab content authored directly in the admin.,"Conținut liber al tabului, redactat direct în administrare."
+`Magento\\Cms\\Block\\BlockByIdentifier` for the chosen identifier; Magento resolves the store-specific version natively.,`Magento\\Cms\\Block\\BlockByIdentifier` pentru identificatorul ales; Magento rezolvă nativ versiunea specifică magazinului.
+"Content already maintained as a CMS block, or shared with other parts of the site.",Conținut deja întreținut ca bloc CMS sau partajat cu alte părți ale site-ului.
+"Whatever block already fills that slot — Description, Reviews, an attachments tab — rendered through a proxy so it can be renamed or moved.","Blocul care ocupă deja acel loc, oricare ar fi — Descriere, Recenzii, un tab de atașamente — afișat printr-un proxy, ca să poată fi redenumit sau mutat."
+"Reordering or renaming a tab the theme hardcodes, without touching its own logic.","Reordonarea sau redenumirea unui tab definit fix de temă, fără a-i atinge logica proprie."
+"A tab is only rendered when its type has what it needs: a Text tab needs a title and content, a CMS Block tab needs an identifier and a title, a theme tab needs a **Theme Tab** selection. A tab missing any of that is silently skipped, even when marked Active.","Un tab este afișat doar când tipul său are tot ce îi trebuie: un tab Text necesită titlu și conținut, un tab Bloc CMS necesită identificator și titlu, un tab din temă necesită o selecție în **Tab temă**. Un tab căruia îi lipsește ceva din acestea este omis fără avertizare, chiar dacă este marcat Activ."
+Tab settings reference,Referință setări tab
+"These are the fields on the tab edit form, exactly as labelled there.","Acestea sunt câmpurile din formularul de editare a tabului, exact cum sunt etichetate acolo."
+Field,Câmp
+What it controls,Ce controlează
+Required,Obligatoriu
+Identifier,Identificator
+"Unique slug: a-z, 0-9, `_` and `-`. Builds the tab's element id and CSS selector.","Slug unic: a-z, 0-9, `_` și `-`. Formează id-ul elementului tabului și selectorul CSS."
+Always,Întotdeauna
+"Text / WYSIWYG, CMS Block, or Existing theme tab.","Text / WYSIWYG, Bloc CMS sau Tab existent din temă."
+Theme Tab,Tab temă
+"Alias of the existing theme/core tab this entry manages, detected from the theme layout.","Aliasul tabului existent din temă/core gestionat de această intrare, detectat din layoutul temei."
+Type = Existing theme tab,Tip = Tab existent din temă
+Identifier of the CMS block to render.,Identificatorul blocului CMS de afișat.
+Type = CMS Block,Tip = Bloc CMS
+Icon CSS class,Clasă CSS pictogramă
+"Class shown before the tab label. The bundled Remix Icon set works (`ri-file-text-line`), and so does any icon font the theme already loads.","Clasa afișată înaintea etichetei tabului. Funcționează setul inclus Remix Icon (`ri-file-text-line`), precum și orice font de pictograme încărcat deja de temă."
+"Optional, any type","Opțional, orice tip"
+Sort Order,Ordine de sortare
+"Position among the shown tabs, ascending. Rewritten in steps of 10 whenever the grid is reordered by drag and drop.","Poziția printre taburile afișate, crescător. Se rescrie din 10 în 10 de fiecare dată când grila este reordonată prin glisare și plasare."
+Status,Stare
+Active or Inactive. At least one active tab turns exclusive mode on for every store view.,Activ sau Inactiv. Cel puțin un tab activ pornește modul exclusiv pentru toate vizualizările de magazin.
+"Printed once inside a `<style>` tag on every product page where this tab is shown. All store views, no `<style>` tags in the field itself.","Inserat o singură dată într-un tag `<style>` pe fiecare pagină de produs unde este afișat acest tab. Pentru toate vizualizările de magazin, fără taguri `<style>` în câmpul propriu-zis."
+Optional,Opțional
+JavaScript,JavaScript
+"Printed once inside a `<script>` tag on the same pages. All store views, no `<script>` tags in the field itself.","Inserat o singură dată într-un tag `<script>` pe aceleași pagini. Pentru toate vizualizările de magazin, fără taguri `<script>` în câmpul propriu-zis."
+Tab Title (per scope),Titlu tab (per domeniu)
+Store-specific title. **Default Scope** is the fallback used by every store view that leaves its own title empty.,Titlu specific magazinului. **Domeniu implicit** este valoarea de rezervă folosită de orice vizualizare de magazin care își lasă titlul gol.
+Text/CMS Block: required at Default Scope. Theme tab: optional rename.,Text/Bloc CMS: obligatoriu la Domeniu implicit. Tab din temă: redenumire opțională.
+Content (per scope),Conținut (per domeniu)
+"WYSIWYG body, used only by Text tabs. Magento directives are processed.","Corp WYSIWYG, folosit doar de taburile Text. Directivele Magento sunt procesate."
+Text tabs only,Doar taburi Text
+Display conditions,Condiții de afișare
+"Every tab can be limited to some products. Under **Display conditions**, choose **Show only when it matches the rules below**, then **Match ALL rules** or **Match ANY rule**, and add rules with **+ Add rule**.","Orice tab poate fi limitat la anumite produse. La **Condiții de afișare**, alege **Afișează doar când corespunde regulilor de mai jos**, apoi **Corespunde TUTUROR regulilor** sau **Corespunde ORICĂREI reguli**, și adaugă reguli cu **+ Adaugă regulă**."
+Compared with,Comparat cu
+Category,Categorie
+"The categories the product is assigned to, by id.","Categoriile în care este încadrat produsul, după id."
+Attribute,Atribut
+"The chosen attribute: its stored value, and for dropdowns also the option label.","Atributul ales: valoarea stocată, iar pentru liste derulante și eticheta opțiunii."
+Product type,Tip produs
+"simple, configurable, bundle and the other Magento product types.","simple, configurable, bundle și celelalte tipuri de produse Magento."
+SKU,SKU
+The product SKU.,SKU-ul produsului.
+Product ID,ID produs
+The product id.,Id-ul produsului.
+Customer group,Grup de clienți
+The visitor's customer group; NOT LOGGED IN for guests.,Grupul de clienți al vizitatorului; NOT LOGGED IN pentru vizitatorii neautentificați.
+"Operators: **is any of**, **is none of**, **equals**, **does not equal**, **contains**, **has a value**, **has no value**. Comparisons ignore case. A rule left without a value, or an Attribute rule without an attribute, is dropped when the tab is saved.","Operatori: **este oricare dintre**, **nu este niciunul dintre**, **este egal cu**, **nu este egal cu**, **conține**, **are o valoare**, **nu are valoare**. Comparațiile nu țin cont de majuscule. O regulă fără valoare sau o regulă Atribut fără atribut este eliminată la salvarea tabului."
+A product that matches no managed tab keeps the theme's own tabs. Customer-group rules are safe with the full page cache: Magento caches a separate page per customer group.,Un produs care nu corespunde niciunui tab gestionat păstrează taburile proprii ale temei. Regulile pe grup de clienți sunt sigure cu full page cache: Magento păstrează în cache o pagină separată pentru fiecare grup de clienți.
+Reordering and mass actions,Reordonare și acțiuni în masă
+"The **Manage Tabs** grid sorts by **Sort Order** ascending by default. The Sort Order column carries a drag handle, and dragging a row rewrites every visible tab's order in steps of 10 (10, 20, 30, …), leaving room to slot a tab in between later without renumbering everything.","Grila **Gestionare taburi** sortează implicit după **Ordine de sortare** crescător. Coloana Ordine de sortare are un mâner de glisare, iar glisarea unui rând rescrie ordinea tuturor taburilor vizibile din 10 în 10 (10, 20, 30, …), lăsând loc pentru a insera ulterior un tab între ele fără a renumerota totul."
+"Drag and drop only works while the grid is sorted by **Sort Order** ascending. Sorting by any other column disables it with the message ""Sort the grid by Sort Order ascending to reorder by dragging.""","Glisarea și plasarea funcționează doar cât timp grila este sortată după **Ordine de sortare** crescător. Sortarea după orice altă coloană o dezactivează, cu mesajul „Sortează grila după Ordine de sortare crescător pentru a reordona prin glisare.”"
+"The grid has no filter row or saved filter state by design: a shop has a handful of tabs, they fit on one page, and a hidden filter would make the drag ordering meaningless. Selecting rows and using the mass action dropdown offers **Delete**, **Enable** and **Disable**.","Grila nu are, intenționat, rând de filtre sau stare de filtrare salvată: un magazin are doar câteva taburi, încap pe o singură pagină, iar un filtru ascuns ar face ordonarea prin glisare lipsită de sens. Selectarea rândurilor și folosirea listei de acțiuni în masă oferă **Șterge**, **Activează** și **Dezactivează**."
+Directives inside tab content,Directive în conținutul tabului
+"Three blocks fill gaps Magento's own directives do not cover. They work inside any Text tab, CMS block or CMS page, through the native `{{block}}` directive.","Trei blocuri acoperă golurile pe care directivele proprii Magento nu le acoperă. Funcționează în orice tab Text, bloc CMS sau pagină CMS, prin directiva nativă `{{block}}`."
+One product attribute,Un atribut de produs
+"`code` may list several comma-separated attribute codes; the first one with a value wins, so one tab can serve product families that store the same fact under different attributes. `default`, `prefix` and `suffix` are optional. Output follows the attribute's own front-end configuration: HTML-allowed attributes print as markup, everything else is escaped.","`code` poate enumera mai multe coduri de atribut separate prin virgulă; câștigă primul care are valoare, astfel încât un singur tab poate servi familii de produse care stochează aceeași informație în atribute diferite. `default`, `prefix` și `suffix` sunt opționale. Rezultatul urmează configurația de front-end a atributului: atributele care permit HTML sunt afișate ca markup, orice altceva este escapat."
+Conditional CMS block,Bloc CMS condiționat
+"Rules are separated by `;`, the first match wins. A condition is an attribute code, optionally negated with `!`; it counts as true when the attribute has a value other than empty, `0` or ""No"". `default` names the CMS block identifier to use when nothing matches.","Regulile sunt separate prin `;`, câștigă prima potrivire. O condiție este un cod de atribut, negat opțional cu `!`; este considerată adevărată când atributul are o valoare diferită de gol, `0` sau „No”. `default` indică identificatorul blocului CMS folosit când nu se potrivește nimic."
+Product attachments,Atașamente produs
+"Renders the current product's Amasty Product Attachment files, with a heading printed only when there is at least one file. Renders nothing when the product has none, when the attachment module is unavailable, or outside a product page.","Afișează fișierele Amasty Product Attachment ale produsului curent, cu un titlu inserat doar când există cel puțin un fișier. Nu afișează nimic când produsul nu are fișiere, când modulul de atașamente nu este disponibil sau în afara unei pagini de produs."
+How it interacts with the theme,Cum interacționează cu tema
+"An observer on `layout_generate_blocks_after` runs once the product page layout is built. It looks for the `product.info.details` block and, once at least one active tab exists, hides every theme/core tab in its `detailed_info` group that Tab Manager does not manage, injects the managed tabs, and reorders everything by **Sort Order**. No code is removed: disabling the module, or deactivating every tab, hands the page straight back to the theme.","Un observer pe `layout_generate_blocks_after` rulează după ce layoutul paginii de produs este construit. Caută blocul `product.info.details` și, când există cel puțin un tab activ, ascunde orice tab al temei/core din grupul său `detailed_info` pe care Tab Manager nu îl gestionează, injectează taburile gestionate și reordonează totul după **Ordine de sortare**. Nu se elimină cod: dezactivarea modulului sau a tuturor taburilor predă pagina imediat înapoi temei."
+"An **Existing theme tab** entry does not re-render the theme's block: the original block is detached from its layout position and re-attached through `SMCstylus\\TabManager\\Block\\ThemeTabProxy`, so a tab like Reviews keeps its own pagination and form while still being movable to any position.","O intrare **Tab existent din temă** nu redesenează blocul temei: blocul original este detașat din poziția sa în layout și reatașat prin `SMCstylus\\TabManager\\Block\\ThemeTabProxy`, astfel încât un tab precum Recenzii își păstrează paginarea și formularul, putând fi totuși mutat în orice poziție."
+"Custom CSS and JS from the tabs shown on a page are collected once and attached to the first of these containers that exists in the layout: `head.additional`, `content`, `before.body.end`. The bundled Remix Icon stylesheet is only loaded when a tab on the page actually uses one of its classes.","CSS-ul și JS-ul personalizat al taburilor afișate pe o pagină sunt colectate o singură dată și atașate primului dintre aceste containere care există în layout: `head.additional`, `content`, `before.body.end`. Foaia de stil Remix Icon inclusă se încarcă doar când un tab de pe pagină folosește efectiv una dintre clasele sale."
+"On a Porto theme, a plugin on `Smartwave\\Porto\\Helper\\Customtabs::getCustomTabs()` empties Porto's own custom CMS/attribute tabs while Tab Manager is actively managing tabs, so the exclusive-mode contract holds even for tabs Porto renders outside the `detailed_info` group. This plugin targets Porto specifically; on a non-Porto theme the rest of the module still works unchanged.","Pe tema Porto, un plugin pe `Smartwave\\Porto\\Helper\\Customtabs::getCustomTabs()` golește taburile personalizate CMS/atribut ale Porto cât timp Tab Manager gestionează activ taburi, astfel încât contractul modului exclusiv se respectă chiar și pentru taburile pe care Porto le afișează în afara grupului `detailed_info`. Acest plugin vizează exclusiv Porto; pe o temă non-Porto, restul modulului funcționează neschimbat."
+Multiple store views,Mai multe vizualizări de magazin
+"Every tab has one global definition — identifier, type, sort order, status, icon, custom CSS/JS — plus a set of per-scope title/content rows, one per store view plus **Default Scope** (store 0). A store view that leaves its title and content empty falls back to Default Scope automatically; saving both empty on a store view removes that override entirely rather than storing blank values.","Fiecare tab are o definiție globală — identificator, tip, ordine de sortare, stare, pictogramă, CSS/JS personalizat — plus un set de rânduri titlu/conținut per domeniu, câte unul pentru fiecare vizualizare de magazin plus **Domeniu implicit** (store 0). O vizualizare de magazin care își lasă titlul și conținutul goale revine automat la Domeniu implicit; salvarea ambelor goale pe o vizualizare de magazin elimină complet acea suprascriere, în loc să stocheze valori goale."
+"For an **Existing theme tab**, the per-scope title is an optional rename: leaving it empty keeps the theme's own label for that store view. For CMS Block tabs, the block content itself is resolved per store view by Magento's own CMS block storage; only the title comes from Tab Manager's scope rows.","Pentru un **Tab existent din temă**, titlul per domeniu este o redenumire opțională: lăsat gol, păstrează eticheta proprie a temei pentru acea vizualizare de magazin. Pentru taburile Bloc CMS, conținutul blocului este rezolvat per vizualizare de magazin de stocarea proprie a blocurilor CMS din Magento; doar titlul provine din rândurile de domeniu ale Tab Manager."
+Troubleshooting,Depanare
+Symptom,Simptom
+Cause and fix,Cauză și soluție
+Product page still shows the original theme tabs,Pagina de produs afișează încă taburile originale ale temei
+No tab is Active yet. Exclusive mode only turns on once at least one managed tab is Active; until then the module changes nothing.,Niciun tab nu este încă Activ. Modul exclusiv pornește doar când cel puțin un tab gestionat este Activ; până atunci modulul nu schimbă nimic.
+A tab is Active but missing from the storefront,"Un tab este Activ, dar lipsește din magazin"
+"Its type is missing what it needs: a Text tab needs a title and content on the resolved scope, a CMS Block tab needs an identifier and a title, a theme tab needs a Theme Tab selection that actually exists on that page.","Tipului său îi lipsește ceva necesar: un tab Text necesită titlu și conținut în domeniul rezolvat, un tab Bloc CMS necesită identificator și titlu, un tab din temă necesită o selecție Tab temă care chiar există pe acea pagină."
+A tab shows on some products only,Un tab apare doar pe unele produse
+"Its display conditions exclude the others. Open the tab, check **Display conditions**, or choose **Show on every product**.","Condițiile sale de afișare le exclud pe celelalte. Deschide tabul, verifică **Condiții de afișare** sau alege **Afișează pe toate produsele**."
+Editing a tab does not change the storefront,Editarea unui tab nu schimbă magazinul
+"The product page is served from full page cache. Tab Manager has no cache tags of its own, so a tab edit does not invalidate it automatically; flush the cache after saving.","Pagina de produs este servită din full page cache. Tab Manager nu are taguri de cache proprii, deci editarea unui tab nu îl invalidează automat; golește cache-ul după salvare."
+Custom CSS/JS from a tab never appears on the page,CSS-ul/JS-ul personalizat al unui tab nu apare niciodată pe pagină
+"None of `head.additional`, `content` or `before.body.end` exist in the theme's layout for that page, so the assets block has nowhere to attach and is silently skipped.","Niciunul dintre `head.additional`, `content` sau `before.body.end` nu există în layoutul temei pentru acea pagină, așa că blocul de resurse nu are unde să se atașeze și este omis fără avertizare."
+Porto's own custom tabs still show next to managed tabs,Taburile personalizate proprii Porto apar încă lângă taburile gestionate
+"The suppression plugin only targets `Smartwave\\Porto\\Helper\\Customtabs`. On a non-Porto theme it has no effect; on Porto, check that at least one managed tab is Active.","Pluginul de suprimare vizează doar `Smartwave\\Porto\\Helper\\Customtabs`. Pe o temă non-Porto nu are efect; pe Porto, verifică dacă cel puțin un tab gestionat este Activ."
+Drag and drop does not reorder the grid,Glisarea și plasarea nu reordonează grila
+The grid must be sorted by Sort Order ascending; any other sort disables dragging.,Grila trebuie sortată după Ordine de sortare crescător; orice altă sortare dezactivează glisarea.
+Save fails with an identifier error,Salvarea eșuează cu o eroare de identificator
+"Identifier accepts only a-z, 0-9, `_` and `-`, and must be unique across all tabs (enforced by a database constraint as well as the form validation).","Identificatorul acceptă doar a-z, 0-9, `_` și `-` și trebuie să fie unic pentru toate taburile (impus atât printr-o constrângere în baza de date, cât și prin validarea formularului)."
+"""Manage Tabs"" or ""About"" is missing from the menu",„Gestionare taburi” sau „Despre” lipsește din meniu
+The signed-in admin role lacks the `SMCstylus_TabManager::tabs` or `SMCstylus_TabManager::about` ACL resource. Grant it under System > Permissions > User Roles.,Rolului de administrator autentificat îi lipsește resursa ACL `SMCstylus_TabManager::tabs` sau `SMCstylus_TabManager::about`. Acord-o din Sistem > Permisiuni > Roluri utilizatori.
+Manage Product Tabs,Gestionare taburi produs
+Add New Tab,Adaugă tab nou
+Save Tab,Salvează tabul
+Save and Continue Edit,Salvează și continuă editarea
+"Edit Tab ""%1""",Editare tab „%1”
+New Tab,Tab nou
+is any of,este oricare dintre
+is none of,nu este niciunul dintre
+equals,este egal cu
+does not equal,nu este egal cu
+contains,conține
+has a value,are o valoare
+has no value,nu are valoare
+Show on every product,Afișează pe toate produsele
+Show only when it matches the rules below,Afișează doar când corespunde regulilor de mai jos
+Match ALL rules,Corespunde TUTUROR regulilor
+Match ANY rule,Corespunde ORICĂREI reguli
++ Add rule,+ Adaugă regulă
+Remove,Elimină
+— attribute —,— atribut —
+value,valoare
+comma-separated,separate prin virgulă
+Tab Settings,Setări tab
+"Unique slug: a-z, 0-9, ""_"" and ""-"" (e.g. ""installation"", ""faq"").","Slug unic: a-z, 0-9, „_” și „-” (ex. „installation”, „faq”)."
+Text uses the per-store content below. CMS Block ignores content. Existing theme tab keeps the theme output and only renames/reorders it.,Text folosește conținutul per magazin de mai jos. Bloc CMS ignoră conținutul. Tab existent din temă păstrează afișarea temei și doar o redenumește/reordonează.
+"Only for type ""Existing theme tab"": the hardcoded theme/core tab this entry manages.",Doar pentru tipul „Tab existent din temă”: tabul fix din temă/core gestionat de această intrare.
+CMS Block,Bloc CMS
+"Only for type ""CMS Block"": the block identifier; Magento serves each store its own block version.",Doar pentru tipul „Bloc CMS”: identificatorul blocului; Magento servește fiecărui magazin propria versiune a blocului.
+"Optional icon shown before the tab label — use ""Browse all icons"" to pick one by sight. Remix Icon ships with this module (e.g. <code>ri-file-text-line</code>); the icon fonts the theme already loads can be used too. Works for theme tabs as well, keeping their original label.","Pictogramă opțională afișată înaintea etichetei tabului — folosește „Browse all icons” pentru a alege una vizual. Remix Icon este inclus în acest modul (ex. <code>ri-file-text-line</code>); pot fi folosite și fonturile de pictograme încărcate deja de temă. Funcționează și pentru taburile din temă, păstrându-le eticheta originală."
+Active,Activ
+Inactive,Inactiv
+Display Conditions,Condiții de afișare
+Show this tab,Afișează acest tab
+"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Lasă pe „Afișează pe toate produsele” pentru a afișa mereu tabul. Treci pe reguli pentru a-l limita — ex. afișează un calculator doar în categoriile de piatră, nu și la accesorii. Un produs care nu corespunde niciunui tab afișat păstrează taburile proprii ale temei."
+Custom CSS / JS (all store views),CSS / JS personalizat (toate vizualizările de magazin)
+CSS,CSS
+Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.,Inserat într-un tag &lt;style&gt; pe paginile de produs unde este afișat acest tab. Fără taguri &lt;style&gt; — doar CSS.
+Rendered inside a &lt;script&gt; tag on product pages where this tab is shown. Without &lt;script&gt; tags — JS only.,Inserat într-un tag &lt;script&gt; pe paginile de produs unde este afișat acest tab. Fără taguri &lt;script&gt; — doar JS.
+Default Scope (fallback for all store views),Domeniu implicit (rezervă pentru toate vizualizările de magazin)
+Store View: %1,Vizualizare magazin: %1
+Tab Title,Titlu tab
+Required for Text/CMS tabs; optional rename for theme tabs.,Obligatoriu pentru taburile Text/CMS; redenumire opțională pentru taburile din temă.
+Leave empty to fall back to the default scope.,Lasă gol pentru a reveni la domeniul implicit.
+Content,Conținut
+"Only used by Text tabs. Magento directives are processed: {{widget ...}}, {{block ...}}, {{store url=""…""}}, {{media url=""…""}}.","Folosit doar de taburile Text. Directivele Magento sunt procesate: {{widget ...}}, {{block ...}}, {{store url=""…""}}, {{media url=""…""}}."
+ID,ID
+Default Title,Titlu implicit
+Action,Acțiune
+Edit,Editează
+Delete,Șterge
+Delete the selected tabs?,Ștergi taburile selectate?
+Enable,Activează
+Disable,Dezactivează
+Drag to reorder,Trage pentru a reordona
+Sort the grid by Sort Order ascending to reorder by dragging.,Sortează grila după Ordine de sortare crescător pentru a reordona prin glisare.
+SMCstylus Tab Manager - About,SMCstylus Tab Manager - Despre
+SMCstylus Tab Manager - Help,SMCstylus Tab Manager - Ajutor
+This tab no longer exists.,Acest tab nu mai există.
+"Tab ""%1"" has been deleted.",Tabul „%1” a fost șters.
+Could not delete the tab: %1,Tabul nu a putut fi șters: %1
+Please select at least one tab.,Selectează cel puțin un tab.
+A total of %1 tab(s) have been deleted.,Au fost șterse în total %1 tab(uri).
+Could not delete the tabs: %1,Taburile nu au putut fi șterse: %1
+A total of %1 tab(s) have been updated.,Au fost actualizate în total %1 tab(uri).
+Could not update the tabs: %1,Taburile nu au putut fi actualizate: %1
+"Identifier is required and may only contain a-z, 0-9, ""_"" and ""-"".","Identificatorul este obligatoriu și poate conține doar a-z, 0-9, „_” și „-”."
+The identifier may be at most %1 characters long.,Identificatorul poate avea cel mult %1 caractere.
+Choose a valid tab type.,Alege un tip de tab valid.
+Custom CSS,CSS personalizat
+Custom JavaScript,JavaScript personalizat
+%1 may be at most %2 characters long.,%1 poate avea cel mult %2 caractere.
+Select which theme tab this entry manages.,Selectează tabul din temă gestionat de această intrare.
+Select the CMS block to render.,Selectează blocul CMS de afișat.
+The default-scope title is required (it is the fallback for every store view).,Titlul pentru domeniul implicit este obligatoriu (este valoarea de rezervă pentru toate vizualizările de magazin).
+"Tab ""%1"" has been saved.",Tabul „%1” a fost salvat.
+"Another tab already uses the identifier ""%1"".",Un alt tab folosește deja identificatorul „%1”.
+Could not save the tab. The error was written to the module log.,Tabul nu a putut fi salvat. Eroarea a fost scrisă în jurnalul modulului.
+A tab title may be at most %1 characters long.,Un titlu de tab poate avea cel mult %1 caractere.
+Tab content may be at most %1 characters long.,Conținutul tabului poate avea cel mult %1 caractere.
+No tabs received.,Nu a fost primit niciun tab.
+-- Select CMS block --,-- Selectează blocul CMS --
+-- Select theme tab --,-- Selectează tabul din temă --
+Text / WYSIWYG (supports {{widget}} and {{block}} directives),Text / WYSIWYG (acceptă directivele {{widget}} și {{block}})
+Details,Detalii
+More Information,Mai multe informații
+Reviews,Recenzii
+Tab Manager,Tab Manager
+Manage Tabs,Gestionare taburi
+Help,Ajutor
+About,Despre
+SMCstylus Modules,Module SMCstylus
+About Page,Pagina Despre

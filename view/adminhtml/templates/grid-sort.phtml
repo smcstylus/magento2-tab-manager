@@ -1,0 +1,23 @@
+<?php
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Grid Drag & Drop Bootstrap
+ * ============================================================
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Template
+ * @version   1.2.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ *
+ * @var \SMCstylus\TabManager\Block\Adminhtml\Tab\GridSort $block
+ */
+?>
+<script type="text/x-magento-init">
+{
+    "*": {
+        "SMCstylus_TabManager/js/grid-sort": <?= /* @noEscape */ $block->getJsConfigJson() ?>
+    }
+}
+</script>

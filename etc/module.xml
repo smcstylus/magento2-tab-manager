@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Module Declaration
+ * ============================================================
+ *
+ * Declares the Magento module and its load sequence.
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Config
+ * @version   1.0.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="SMCstylus_TabManager" setup_version="2.6.0">
+        <sequence>
+            <module name="SMCstylus_MainCore"/>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_Cms"/>
+            <module name="Magento_Store"/>
+        </sequence>
+    </module>
+</config>

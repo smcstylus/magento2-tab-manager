@@ -1,0 +1,194 @@
+<?php
+/**
+ * SMCstylus_TabManager – Display Condition Builder template.
+ *
+ * Progressive enhancement over the classic form: mounts on the hidden
+ * #display_conditions field, renders a rule-group builder, and serializes the
+ * group back into that field. No jQuery dependency (avoids require timing).
+ *
+ * @var \SMCstylus\TabManager\Block\Adminhtml\Tab\Edit\ConditionBuilder $block
+ */
+// \u003c is still a valid JSON string escape, and no "</script>" can end the tag early.
+$configJson = str_replace('<', '\\u003c', $block->getConfigJson());
+?>
+<script type="application/json" id="smctm-cond-config"><?= /* @noEscape */ $configJson ?></script>
+<script>
+(function () {
+    'use strict';
+
+    function ready(fn) {
+        if (document.readyState !== 'loading') { fn(); }
+        else { document.addEventListener('DOMContentLoaded', fn); }
+    }
+
+    ready(function () {
+        var field = document.getElementById('display_conditions');
+        var mount = document.getElementById('smctm-condition-builder');
+        var cfgNode = document.getElementById('smctm-cond-config');
+        if (!field || !mount || !cfgNode) { return; }
+
+        var CFG = JSON.parse(cfgNode.textContent);
+        var T = CFG.i18n;
+
+        var state;
+        try {
+            var parsed = JSON.parse(field.value || '{}');
+            state = {
+                match: parsed && parsed.match === 'any' ? 'any' : 'all',
+                rules: parsed && Array.isArray(parsed.rules) ? parsed.rules : []
+            };
+        } catch (e) {
+            state = { match: 'all', rules: [] };
+        }
+        // Explicit, user-driven mode. Deriving it from rules.length made a
+        // click on "show when rules" snap back to "everywhere" whenever the
+        // group was still empty, so the radios never appeared to change.
+        state.mode = state.rules.length ? 'rules' : 'all';
+
+        function el(tag, attrs, children) {
+            var node = document.createElement(tag);
+            attrs = attrs || {};
+            Object.keys(attrs).forEach(function (k) {
+                if (k === 'class') { node.className = attrs[k]; }
+                else if (k === 'text') { node.textContent = attrs[k]; }
+                else { node.setAttribute(k, attrs[k]); }
+            });
+            (children || []).forEach(function (c) { if (c) { node.appendChild(c); } });
+            return node;
+        }
+
+        function opt(value, label, selected) {
+            var o = el('option', { value: value, text: label });
+            if (selected) { o.selected = true; }
+            return o;
+        }
+
+        function selectFrom(list, current, extraClass) {
+            var s = el('select', { class: 'smctm-cond-select ' + (extraClass || '') });
+            list.forEach(function (o) { s.appendChild(opt(o.value, o.label, o.value === current)); });
+            return s;
+        }
+
+        // --- serialization -------------------------------------------------
+        function serialize() {
+            var showRules = state.mode === 'rules';
+            if (!showRules || !state.rules.length) {
+                field.value = '';
+                return;
+            }
+            field.value = JSON.stringify({ match: state.match, rules: state.rules });
+        }
+
+        // --- one rule row --------------------------------------------------
+        function renderRow(rule, index) {
+            var row = el('div', { class: 'smctm-cond-row' });
+
+            var fieldSel = selectFrom(CFG.fields, rule.field || 'category', 'smctm-cond-field');
+            fieldSel.addEventListener('change', function () {
+                state.rules[index] = { field: fieldSel.value, operator: rule.operator || 'includes', value: '' };
+                redraw();
+            });
+            row.appendChild(fieldSel);
+
+            // attribute code select (only for field=attribute)
+            if (rule.field === 'attribute') {
+                var attrList = [{ value: '', label: T.pickAttribute }].concat(CFG.attributes);
+                var attrSel = selectFrom(attrList, rule.attribute || '', 'smctm-cond-attr');
+                attrSel.addEventListener('change', function () { rule.attribute = attrSel.value; serialize(); });
+                row.appendChild(attrSel);
+            }
+
+            var opSel = selectFrom(CFG.operators, rule.operator || 'includes', 'smctm-cond-op');
+            opSel.addEventListener('change', function () { rule.operator = opSel.value; redraw(); });
+            row.appendChild(opSel);
+
+            // value cell — adapts to field, hidden for exists/not_exists
+            if (rule.operator !== 'exists' && rule.operator !== 'not_exists') {
+                row.appendChild(valueCell(rule));
+            }
+
+            var rm = el('button', { type: 'button', class: 'smctm-cond-remove', title: T.remove, text: '×' });
+            rm.addEventListener('click', function () { state.rules.splice(index, 1); redraw(); });
+            row.appendChild(rm);
+
+            return row;
+        }
+
+        function valueCell(rule) {
+            if (rule.field === 'category' || rule.field === 'customer_group') {
+                var list = rule.field === 'customer_group' ? CFG.customerGroups : CFG.categories;
+                var ms = el('select', { class: 'smctm-cond-value smctm-cond-multi', multiple: 'multiple', size: '5' });
+                var chosen = Array.isArray(rule.value) ? rule.value.map(String) : String(rule.value || '').split(',');
+                list.forEach(function (o) {
+                    ms.appendChild(opt(o.value, o.label, chosen.indexOf(o.value) !== -1));
+                });
+                ms.addEventListener('change', function () {
+                    rule.value = Array.prototype.slice.call(ms.selectedOptions).map(function (o) { return o.value; });
+                    serialize();
+                });
+                return ms;
+            }
+            if (rule.field === 'product_type') {
+                var ts = selectFrom(CFG.productTypes, String(rule.value || 'simple'), 'smctm-cond-value');
+                rule.value = rule.value || 'simple';
+                ts.addEventListener('change', function () { rule.value = ts.value; serialize(); });
+                return ts;
+            }
+            var isList = rule.operator === 'includes' || rule.operator === 'not_includes';
+            var input = el('input', {
+                type: 'text',
+                class: 'smctm-cond-value',
+                value: Array.isArray(rule.value) ? rule.value.join(', ') : String(rule.value || ''),
+                placeholder: isList ? T.idsPlaceholder : T.valuePlaceholder
+            });
+            input.addEventListener('input', function () {
+                rule.value = isList
+                    ? input.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+                    : input.value;
+                serialize();
+            });
+            return input;
+        }
+
+        // --- full redraw ---------------------------------------------------
+        function redraw() {
+            mount.innerHTML = '';
+
+            var modeWrap = el('div', { class: 'smctm-cond-mode' });
+            [['all', T.showEverywhere], ['rules', T.showWhen]].forEach(function (m) {
+                var id = 'smctm-cond-mode-' + m[0];
+                var radio = el('input', { type: 'radio', name: 'smctm-cond-mode', id: id, value: m[0] });
+                if (m[0] === state.mode) { radio.checked = true; }
+                radio.addEventListener('change', function () { if (radio.checked) { state.mode = m[0]; redraw(); serialize(); } });
+                modeWrap.appendChild(el('label', { class: 'smctm-cond-mode-label' }, [radio, el('span', { text: ' ' + m[1] })]));
+            });
+            mount.appendChild(modeWrap);
+
+            var rulesMode = state.mode === 'rules';
+            if (!rulesMode) { serialize(); return; }
+
+            var matchSel = selectFrom([
+                { value: 'all', label: T.matchAll },
+                { value: 'any', label: T.matchAny }
+            ], state.match, 'smctm-cond-match');
+            matchSel.addEventListener('change', function () { state.match = matchSel.value; serialize(); });
+            mount.appendChild(el('div', { class: 'smctm-cond-matchwrap' }, [matchSel]));
+
+            var rowsWrap = el('div', { class: 'smctm-cond-rows' });
+            state.rules.forEach(function (rule, i) { rowsWrap.appendChild(renderRow(rule, i)); });
+            mount.appendChild(rowsWrap);
+
+            var add = el('button', { type: 'button', class: 'smctm-cond-add', text: T.addRule });
+            add.addEventListener('click', function () {
+                state.rules.push({ field: 'category', operator: 'includes', value: [] });
+                redraw();
+            });
+            mount.appendChild(add);
+
+            serialize();
+        }
+
+        redraw();
+    });
+})();
+</script>

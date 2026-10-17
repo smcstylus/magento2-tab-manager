@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Tab Grid Layout
+ * ============================================================
+ *
+ * Renders the managed tabs grid plus the drag & drop ordering
+ * assets.
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Layout
+ * @version   1.2.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="SMCstylus_TabManager::css/tab-form.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="SMCstylus\TabManager\Block\Adminhtml\Tab"
+                   name="smcstylus_tabmanager_tab_grid_container"/>
+            <block class="SMCstylus\TabManager\Block\Adminhtml\Tab\GridSort"
+                   name="smcstylus_tabmanager_grid_sort"
+                   template="SMCstylus_TabManager::grid-sort.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

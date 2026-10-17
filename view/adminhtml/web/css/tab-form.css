@@ -1,0 +1,95 @@
+/**
+ * ============================================================
+ *  SMCstylus_TabManager – Tab Grid Styles
+ * ============================================================
+ *
+ * Styles the drag & drop row ordering added by js/grid-sort.js
+ * on the managed tabs grid. The generic form widgets that used
+ * to share this file (collapsible fieldsets, insert attribute
+ * bar, icon picker, icon browser) now live in
+ * SMCstylus_MainCore::css/form-widgets.css.
+ *
+ * @package   SMCstylus_TabManager
+ * @category  Stylesheet
+ * @version   1.2.0
+ * @license   MIT
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
+ * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ */
+
+/* === SECTION: Grid drag & drop ordering === */
+.smctm-drag-handle {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 0 4px;
+    cursor: grab;
+    color: #9b9b9b;
+    font-size: 14px;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.smctm-drag-handle:hover {
+    color: #007bdb;
+}
+
+.smctm-drag-handle.smctm-handle-off {
+    cursor: not-allowed;
+    opacity: .35;
+}
+
+.smctm-drag-handle:active {
+    cursor: grabbing;
+}
+
+.smctm-sort-value {
+    vertical-align: middle;
+}
+
+tr.smctm-row.ui-sortable-helper {
+    display: table;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+
+.smctm-drop-placeholder td,
+td.smctm-drop-placeholder {
+    height: 38px;
+    background: #e8f4fd;
+}
+
+.smctm-drop-placeholder {
+    height: 38px;
+    background: #e8f4fd;
+    outline: 1px dashed #007bdb;
+}
+
+.smctm-saving {
+    opacity: .6;
+    pointer-events: none;
+}
+
+/* ── Display condition builder ─────────────────────────────── */
+.smctm-condition-builder { max-width: 760px; }
+.smctm-cond-mode { margin-bottom: 12px; }
+.smctm-cond-mode-label { display: inline-flex; align-items: center; margin-right: 20px; cursor: pointer; }
+.smctm-cond-mode-label input { margin-right: 6px; }
+.smctm-cond-matchwrap { margin-bottom: 10px; }
+.smctm-cond-rows { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.smctm-cond-row {
+    display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+    padding: 8px; background: #f7f7f7; border: 1px solid #e3e3e3; border-radius: 4px;
+}
+.smctm-cond-row select, .smctm-cond-row input[type="text"] { min-height: 30px; }
+.smctm-cond-field, .smctm-cond-op, .smctm-cond-attr, .smctm-cond-match { max-width: 190px; }
+.smctm-cond-value { min-width: 200px; }
+.smctm-cond-multi { min-width: 260px; }
+.smctm-cond-remove {
+    margin-left: auto; border: 0; background: #e02b27; color: #fff; cursor: pointer;
+    width: 26px; height: 26px; border-radius: 4px; font-size: 16px; line-height: 1;
+}
+.smctm-cond-add {
+    border: 1px solid #007bdb; background: #fff; color: #007bdb; cursor: pointer;
+    padding: 6px 14px; border-radius: 4px;
+}
+.smctm-cond-add:hover { background: #007bdb; color: #fff; }
