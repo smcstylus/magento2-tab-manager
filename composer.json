@@ -2,7 +2,7 @@
     "name": "smcstylus/module-tab-manager",
     "description": "SMCstylus Tab Manager (Magento 2) – Manages product page tabs (text/WYSIWYG with widget directives, CMS blocks, existing theme tabs) with per-store-view titles and content. Magento port of the SMCstylus WOO Product Tab Manager WordPress plugin. Fully integrated with SMCstylus MainCore.",
     "type": "magento2-module",
-    "version": "2.6.1",
+    "version": "2.6.2",
     "license": "MIT",
     "require": {
         "php": ">=8.1",
