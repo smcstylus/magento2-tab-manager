@@ -28,6 +28,7 @@ namespace SMCstylus\TabManager\Plugin;
 
 use Magento\Framework\Registry;
 use Magento\Store\Model\StoreManagerInterface;
+use SMCstylus\MainCore\Logger\LoggerManager;
 use SMCstylus\TabManager\Model\TabProvider;
 
 class SuppressPortoCustomTabs
@@ -53,7 +54,8 @@ class SuppressPortoCustomTabs
     public function __construct(
         TabProvider $tabProvider,
         StoreManagerInterface $storeManager,
-        Registry $registry
+        Registry $registry,
+        private readonly LoggerManager $loggerManager
     ) {
         $this->tabProvider = $tabProvider;
         $this->storeManager = $storeManager;
@@ -85,6 +87,8 @@ class SuppressPortoCustomTabs
             }
         } catch (\Throwable $e) {
             // Never break the product page; fall through to Porto's result.
+            $this->loggerManager->getForModule('SMCstylus_TabManager')
+                ->error('Porto custom tabs shown: the tab check failed', ['error' => $e->getMessage()]);
         }
         return $result;
     }

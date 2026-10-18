@@ -37,11 +37,21 @@ declare(strict_types=1);
 namespace SMCstylus\TabManager\Block;
 
 use Magento\Framework\View\Element\AbstractBlock;
+use Magento\Framework\View\Element\Context;
+use SMCstylus\MainCore\Logger\LoggerManager;
 
 class ProductAttachments extends AbstractBlock
 {
     private const ATTACHMENTS_BLOCK = \Amasty\ProductAttachment\Block\Product\AttachmentsTab::class;
     private const ATTACHMENTS_TEMPLATE = 'Amasty_ProductAttachment::attachments.phtml';
+
+    public function __construct(
+        Context $context,
+        private readonly LoggerManager $loggerManager,
+        array $data = []
+    ) {
+        parent::__construct($context, $data);
+    }
 
     /**
      * === SECTION: Render
@@ -84,6 +94,8 @@ class ProductAttachments extends AbstractBlock
 
             return trim((string)$block->toHtml());
         } catch (\Throwable $e) {
+            $this->loggerManager->getForModule('SMCstylus_TabManager')
+                ->error('Attachments section left out', ['error' => $e->getMessage()]);
             return '';
         }
     }
