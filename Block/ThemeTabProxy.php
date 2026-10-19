@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Theme Tab Proxy
- * ============================================================
+ * SMCstylus_TabManager – Theme Tab Proxy.
  *
  * Renders an existing theme/core tab block under a name this
  * module controls, so a kept theme tab can be placed anywhere in
@@ -27,13 +23,13 @@ declare(strict_types=1);
  * Data:
  *   • source_block — name of the block to render
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   2.3.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block;
 

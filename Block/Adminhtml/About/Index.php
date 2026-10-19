@@ -1,22 +1,18 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – About page block
- * ============================================================
+ * SMCstylus_TabManager – About page block.
  *
  * Supplies the two things the module catalogue cannot know: what
  * Tab Manager actually does, and the order in which a store owner
  * should set it up. Everything else comes from SMCstylus_MainCore.
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block\Adminhtml\About;
 

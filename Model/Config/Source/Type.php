@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Type Source
- * ============================================================
+ * SMCstylus_TabManager – Tab Type Source.
  *
  * Render modes, mirroring the WP plugin:
  *  • text      → WYSIWYG/HTML content stored per store view;
@@ -16,13 +12,13 @@ declare(strict_types=1);
  *  • theme     → manages an existing theme/core tab already in
  *                the detailed_info group (rename/reorder/hide).
  *
- * @package   SMCstylus_TabManager
- * @category  Model
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Model\Config\Source;
 

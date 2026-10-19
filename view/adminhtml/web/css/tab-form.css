@@ -1,7 +1,5 @@
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Grid Styles
- * ============================================================
+ * SMCstylus_TabManager – Tab Grid Styles.
  *
  * Styles the drag & drop row ordering added by js/grid-sort.js
  * on the managed tabs grid. The generic form widgets that used
@@ -9,12 +7,10 @@
  * bar, icon picker, icon browser) now live in
  * SMCstylus_MainCore::css/form-widgets.css.
  *
- * @package   SMCstylus_TabManager
- * @category  Stylesheet
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
 
 /* === SECTION: Grid drag & drop ordering === */

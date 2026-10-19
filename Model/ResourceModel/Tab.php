@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Resource Model
- * ============================================================
+ * SMCstylus_TabManager – Tab Resource Model.
  *
  * Persists the main tab row and its per-store rows (title and
  * content). Store rows are loaded into / saved from the model
@@ -15,13 +11,13 @@ declare(strict_types=1);
  *  • A store row (store_id > 0) with empty title AND content is
  *    deleted → that store falls back to the default scope.
  *
- * @package   SMCstylus_TabManager
- * @category  Model
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Model\ResourceModel;
 

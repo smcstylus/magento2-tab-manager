@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Text Tab Content Block
- * ============================================================
+ * SMCstylus_TabManager – Text Tab Content Block.
  *
  * Renders the stored HTML content of a "text" tab through the
  * CMS block template filter, so Magento directives — {{widget}},
@@ -14,13 +10,13 @@ declare(strict_types=1);
  * Expects data:
  *   • tab_content → raw HTML/directives string
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block;
 

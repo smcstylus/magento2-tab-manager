@@ -1,21 +1,17 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Mass Delete Controller
- * ============================================================
+ * SMCstylus_TabManager – Mass Delete Controller.
  *
  * Deletes the tabs selected in the grid (per-store rows cascade
  * via the foreign key).
  *
- * @package   SMCstylus_TabManager
- * @category  Controller
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Controller\Adminhtml\Tab;
 

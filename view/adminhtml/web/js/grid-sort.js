@@ -1,7 +1,5 @@
 /**
- * ============================================================
- *  SMCstylus_TabManager – Grid Drag & Drop Ordering
- * ============================================================
+ * SMCstylus_TabManager – Grid Drag & Drop Ordering.
  *
  * Makes the tab grid rows draggable, so the order tabs appear in
  * on the product page can be set by dragging instead of typing
@@ -13,13 +11,12 @@
  * order is not the saved one, so dragging would write something
  * the user never actually sees — a notice is shown instead.
  *
- * @package   SMCstylus_TabManager
- * @category  JavaScript
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
 define(['jquery', 'jquery/ui'], function ($) {
     'use strict';
 

@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Model
- * ============================================================
+ * SMCstylus_TabManager – Tab Model.
  *
  * Represents one managed product tab. Global settings live on
  * the main table; per-store title/content live in the store
@@ -13,13 +9,13 @@ declare(strict_types=1);
  * Store 0 is the default/fallback scope (same role English
  * played in the WP plugin).
  *
- * @package   SMCstylus_TabManager
- * @category  Model
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Model;
 

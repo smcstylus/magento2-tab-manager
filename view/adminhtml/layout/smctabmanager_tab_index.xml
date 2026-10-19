@@ -1,19 +1,15 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Grid Layout
- * ============================================================
+ * SMCstylus_TabManager – Tab Grid Layout.
  *
  * Renders the managed tabs grid plus the drag & drop ordering
  * assets.
  *
- * @package   SMCstylus_TabManager
- * @category  Layout
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

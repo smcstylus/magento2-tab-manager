@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Assets Block
- * ============================================================
+ * SMCstylus_TabManager – Tab Assets Block.
  *
  * Outputs the custom CSS / JS configured on the managed tabs of
  * the current page, as one <style> and one <script> block.
@@ -18,13 +14,13 @@ declare(strict_types=1);
  * only hardening applied is stripping a closing tag that would
  * break out of the surrounding element.
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   1.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block;
 

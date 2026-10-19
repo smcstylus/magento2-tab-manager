@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Display Condition Evaluator
- * ============================================================
+ * SMCstylus_TabManager – Display Condition Evaluator.
  *
  * Decides whether a managed tab may show on a given product,
  * from a normalized rule group (Magento port of the WP plugin's
@@ -20,13 +16,13 @@ declare(strict_types=1);
  * No rules → the tab shows on every product. Fields and operators
  * are whitelisted; no expression is ever executed from stored data.
  *
- * @package   SMCstylus_TabManager
- * @category  Model
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Model;
 

@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Product Tabs Layout Observer
- * ============================================================
+ * SMCstylus_TabManager – Product Tabs Layout Observer.
  *
  * Runs on layout_generate_blocks_after for the product page.
  * Applies the exclusive-mode contract (see Model\TabProvider):
@@ -24,13 +20,13 @@ declare(strict_types=1);
  * All work is wrapped in try/catch — a Tab Manager problem must
  * never break the product page.
  *
- * @package   SMCstylus_TabManager
- * @category  Observer
- * @version   2.6.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Observer;
 

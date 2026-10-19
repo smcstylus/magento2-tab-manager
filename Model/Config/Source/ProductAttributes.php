@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Product Attributes Source
- * ============================================================
+ * SMCstylus_TabManager – Product Attributes Source.
  *
  * Lists product attributes for the "Insert attribute" dropdown
  * in the tab edit form, so the admin can drop a value directive
@@ -14,13 +10,13 @@ declare(strict_types=1);
  * user-defined ones plus the visible-on-front system ones,
  * excluding media/price/internal codes.
  *
- * @package   SMCstylus_TabManager
- * @category  Model
- * @version   1.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Model\Config\Source;
 

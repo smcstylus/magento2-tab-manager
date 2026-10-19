@@ -1,22 +1,18 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Sort Order Cell Renderer
- * ============================================================
+ * SMCstylus_TabManager – Sort Order Cell Renderer.
  *
  * Renders the Sort Order cell as a drag handle plus the stored
  * value, so the grid can be reordered by dragging while still
  * showing the number that is actually persisted.
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block\Adminhtml\Tab\Grid\Renderer;
 

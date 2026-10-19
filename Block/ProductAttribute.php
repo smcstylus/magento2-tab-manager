@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Product Attribute Directive Block
- * ============================================================
+ * SMCstylus_TabManager – Product Attribute Directive Block.
  *
  * Prints ONE attribute of the product currently being viewed,
  * so per-product data can be written directly in the WYSIWYG /
@@ -36,13 +32,13 @@ declare(strict_types=1);
  * printed as markup, everything else is escaped, plain textareas
  * get their line breaks kept. Returns '' outside a product page.
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   1.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block;
 

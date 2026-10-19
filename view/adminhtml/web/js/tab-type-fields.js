@@ -1,7 +1,5 @@
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Edit Type-Driven Fields
- * ============================================================
+ * SMCstylus_TabManager – Tab Edit Type-Driven Fields.
  *
  * Show only the fields the selected tab type actually uses:
  * Text needs the content editors, CMS Block needs the block
@@ -13,13 +11,12 @@
  * companions, unlike the generic widgets now shared from
  * SMCstylus_MainCore/js/form-widgets.
  *
- * @package   SMCstylus_TabManager
- * @category  JavaScript
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
 define(['jquery'], function ($) {
     'use strict';
 

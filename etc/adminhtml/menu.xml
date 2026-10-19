@@ -1,9 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_TabManager – Admin Menu Configuration
- * ============================================================
+ * SMCstylus_TabManager – Admin Menu Configuration.
  *
  * Integrates the Tab Manager module into the SMCstylus Tools
  * menu (provided by SMCstylus_MainCore).
@@ -13,12 +11,10 @@
  *      ├ Manage Tabs (product tab grid)
  *      └ About (module documentation/info)
  *
- * @package   SMCstylus_TabManager
- * @category  Configuration
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

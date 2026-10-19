@@ -7,7 +7,13 @@
  * group back into that field. No jQuery dependency (avoids require timing).
  *
  * @var \SMCstylus\TabManager\Block\Adminhtml\Tab\Edit\ConditionBuilder $block
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
 // \u003c is still a valid JSON string escape, and no "</script>" can end the tag early.
 $configJson = str_replace('<', '\\u003c', $block->getConfigJson());
 ?>

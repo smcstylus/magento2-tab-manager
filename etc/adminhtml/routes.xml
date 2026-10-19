@@ -1,9 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_TabManager – Admin Routes Configuration
- * ============================================================
+ * SMCstylus_TabManager – Admin Routes Configuration.
  *
  * Admin router binding:
  *   router id="admin" → route id/frontName "smctabmanager"
@@ -12,12 +10,10 @@
  *   SMCstylus\TabManager\Controller\Adminhtml\
  *   e.g. smctabmanager/tab/index, smctabmanager/about/index
  *
- * @package   SMCstylus_TabManager
- * @category  Configuration
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

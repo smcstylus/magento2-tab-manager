@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Porto Custom Tabs Suppression
- * ============================================================
+ * SMCstylus_TabManager – Porto Custom Tabs Suppression.
  *
  * Porto renders its own "custom CMS/attribute tabs" (from
  * porto_settings/product config) directly in details.phtml,
@@ -16,13 +12,13 @@ declare(strict_types=1);
  * Nothing is deleted: disable this module (or remove all
  * managed tabs) and Porto's custom tabs render again.
  *
- * @package   SMCstylus_TabManager
- * @category  Plugin
- * @version   1.0.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Plugin;
 

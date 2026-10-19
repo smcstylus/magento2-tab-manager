@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Save Drag & Drop Order Controller
- * ============================================================
+ * SMCstylus_TabManager – Save Drag & Drop Order Controller.
  *
  * Persists the order produced by dragging rows in the grid.
  * Positions are rewritten as 10, 20, 30… so later manual edits
@@ -12,13 +8,13 @@ declare(strict_types=1);
  *
  * Responds with JSON: {success: bool, order: [10,20,...]}.
  *
- * @package   SMCstylus_TabManager
- * @category  Controller
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Controller\Adminhtml\Tab;
 

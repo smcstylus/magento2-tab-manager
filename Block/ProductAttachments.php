@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Product Attachments Directive Block
- * ============================================================
+ * SMCstylus_TabManager – Product Attachments Directive Block.
  *
  * Renders the product's downloadable files (Amasty Product
  * Attachment) inside tab content, with a heading that appears
@@ -26,13 +22,13 @@ declare(strict_types=1);
  * Renders '' when the product has no attachments, when the
  * attachment module is unavailable, or outside a product page.
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   2.1.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block;
 

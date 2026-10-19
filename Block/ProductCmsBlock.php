@@ -1,10 +1,6 @@
 <?php
-declare(strict_types=1);
-
 /**
- * ============================================================
- *  SMCstylus_TabManager – Conditional CMS Block Directive
- * ============================================================
+ * SMCstylus_TabManager – Conditional CMS Block Directive.
  *
  * Renders the first CMS block whose conditions match the product
  * being viewed, so a tab can show different content per product
@@ -34,13 +30,13 @@ declare(strict_types=1);
  * gets its own version. Renders '' when nothing matches, when the
  * chosen block is missing or disabled, or outside a product page.
  *
- * @package   SMCstylus_TabManager
- * @category  Block
- * @version   2.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
+
+declare(strict_types=1);
 
 namespace SMCstylus\TabManager\Block;
 

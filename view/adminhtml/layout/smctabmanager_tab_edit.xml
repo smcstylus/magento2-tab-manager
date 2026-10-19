@@ -1,21 +1,17 @@
 <?xml version="1.0"?>
 <!--
 /**
- * ============================================================
- *  SMCstylus_TabManager – Tab Edit Layout
- * ============================================================
+ * SMCstylus_TabManager – Tab Edit Layout.
  *
  * Renders the tab edit form (container + classic Data\Form).
  * The editor handle enables the WYSIWYG assets; the enhancements
  * block adds collapsible scope fieldsets, type-driven field
  * visibility and the "Insert attribute" bars.
  *
- * @package   SMCstylus_TabManager
- * @category  Layout
- * @version   1.2.0
- * @license   MIT
- * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com>
- * @author    SMCstylus Dev Team <https://www.smcstylus.com/>
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-tab-manager
  */
 -->
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
