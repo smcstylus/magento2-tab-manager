@@ -9,6 +9,12 @@ Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.6.5] - 2026-10-19
+
+### Changed
+
+- The documentation and support links in `composer.json`, the README and the module catalogue point at the GitHub repository: its README and its issues.
+
 ## [2.6.4] - 2026-10-19
 
 ### Changed

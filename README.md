@@ -14,7 +14,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
 [![Icons](https://img.shields.io/badge/icons-Remix%20Icon%204.9.1-0a7bbb)](#highlights)
 
-[Highlights](#highlights) · [Screenshots](#screenshots) · [Directives](#directives-for-the-content) · [Admin](#admin) · [Install](#install) · [Documentation](https://smcstylus.com/docs/magento/modules/tab-manager)
+[Highlights](#highlights) · [Screenshots](#screenshots) · [Directives](#directives-for-the-content) · [Admin](#admin) · [Install](#install) · [Documentation](https://github.com/smcstylus/magento2-tab-manager#readme)
 
 <br>
 
@@ -214,7 +214,7 @@ php bin/magento cache:flush
 ## Links
 
 - [Repository](https://github.com/smcstylus/magento2-tab-manager)
-- [Documentation](https://smcstylus.com/docs/magento/modules/tab-manager)
+- [Documentation](https://github.com/smcstylus/magento2-tab-manager#readme)
 - [Changelog](https://github.com/smcstylus/magento2-tab-manager/blob/main/CHANGELOG.md)
 
 ## License
