@@ -160,7 +160,7 @@ Active,Activ
 Inactive,Inactiv
 Display Conditions,Condiții de afișare
 Show this tab,Afișează acest tab
-"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Lasă pe „Afișează pe toate produsele” pentru a afișa mereu tabul. Treci pe reguli pentru a-l limita — ex. afișează un calculator doar în categoriile de piatră, nu și la accesorii. Un produs care nu corespunde niciunui tab afișat păstrează taburile proprii ale temei."
+"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a size guide only on clothing categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Lasă pe „Afișează pe toate produsele” pentru a afișa mereu tabul. Treci pe reguli pentru a-l limita — ex. afișează un ghid de mărimi doar în categoriile de îmbrăcăminte, nu și la accesorii. Un produs care nu corespunde niciunui tab afișat păstrează taburile proprii ale temei."
 Custom CSS / JS (all store views),CSS / JS personalizat (toate vizualizările de magazin)
 CSS,CSS
 Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.,Inserat într-un tag &lt;style&gt; pe paginile de produs unde este afișat acest tab. Fără taguri &lt;style&gt; — doar CSS.

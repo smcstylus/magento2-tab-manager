@@ -1,7 +1,20 @@
 # Changelog
 
-All notable changes to this module are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Toate modificările importante ale modulului sunt documentate în acest fișier.
+
+Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+> Schiță generată din istoricul Git al modulului; intrările sunt mesaje de commit,
+> nu note de release scrise pentru utilizatori. Revizuiește înainte de publicare.
+
+## [Unreleased]
+
+## [2.6.3] - 2026-10-19
+
+### Fixed
+
+- `composer.json` requires SMCstylus Main Core 1.7.0 or later, the version that provides the shared Help page this module uses (it asked for 1.6.0).
+- The Display Conditions note and the examples in Help and in the code comments came from one shop's catalogue; they now use general examples.
 
 ## [2.6.2] - 2026-10-18
 
@@ -17,5 +30,106 @@ All notable changes to this module are documented here. The format follows
 
 ## [2.6.0] - 2026-10-18
 
-First public release, under the MIT licence. The version continues the module's private
-numbering, so an installation already running it upgrades with `setup:upgrade` as usual.
+### Fixed
+
+- A display condition saved with a list value and a single-value operator (a Category or
+  Customer group rule switched to *equals* or *contains*) raised "Array to string
+  conversion" on the storefront; the whole tab injection then failed and the theme tabs
+  came back on every product. Lists are compared item by item now.
+- Rules left without a value, or Attribute rules without an attribute, were saved and hid
+  the tab from every product in "all" mode; they are dropped on save. At most 50 rules.
+- Too-long values were cut silently by MySQL (a cut condition group showed the tab
+  everywhere); identifier, titles, content, custom CSS and JS are length-checked instead.
+- Unknown tab types and store ids that do not exist (including negative ones, which could
+  overwrite the default scope) are rejected.
+- A validation error no longer throws away what was typed: the form comes back filled.
+- Delete, mass delete, mass status, sort-order save and save accept POST only; the grid's
+  GET Delete link is gone (delete from the edit page or with the mass action).
+- Tab titles are HTML-escaped next to the icon, so "A & B" or "<" stay text.
+- The condition builder's styles were not loaded on the edit page.
+- The grid shows up to 200 tabs, so drag-and-drop ordering never spans pages.
+- A duplicate identifier reports which identifier is taken; unexpected errors go to the
+  module log instead of being shown raw.
+
+### Added
+
+- Help and README document display conditions; translations for en, ro, fr, de, it.
+
+### Changed
+
+- Correct tested Magento version (2.4.6-p15), magento2-* repository naming.
+
+## [2.5.1] - 2026-09-20
+
+### Fixed
+
+- Display-condition mode radios now toggle
+
+### Changed
+
+- Release 2.5.0: per-tab display conditions
+
+## [2.4.1] - 2026-09-16
+
+### Changed
+
+- Unify admin page titles
+
+## [2.4.0] - 2026-09-16
+
+### Changed
+
+- Add shared Help page
+
+## [2.3.5] - 2026-09-16
+
+### Added
+
+- About page on the shared SMCstylus layout
+
+## [2.3.4] - 2026-09-16
+
+### Changed
+
+- Use the shared form widgets from MainCore
+
+## [2.3.3] - 2026-09-16
+
+### Changed
+
+- Point the repository link at its own GitHub repo
+
+## [2.3.2] - 2026-09-16
+
+### Added
+
+- Drop the filter row from the tab grid
+
+### Changed
+
+- Align the module version across composer.json and module.xml
+
+## [2.3.1] - 2026-09-16
+
+### Added
+
+- Add SMCstylus_TabManager v1.0.0 (Magento port of WP product tab manager)
+- Add ProductAttribute block for per-product values in WYSIWYG
+- CSS/JS fields, collapsed scopes, attribute inserter, type-driven form
+- Grid actions, mass actions and drag & drop ordering
+- Tab icons picked visually, and no more phantom indent
+- Searchable browser for every storefront icon
+- Discover theme tab artwork instead of a fixed list
+- Bundle Remix Icon, drop the theme SVG picker
+- Attachments block, and fallback codes for one tab across product families
+- Conditional CMS blocks, and fix tab ordering for kept theme tabs
+
+### Fixed
+
+- Stop escaping attributes that legitimately contain HTML
+
+### Changed
+
+- Fix escaping in README and drop a note that no longer holds
+- Relicense under MIT
+

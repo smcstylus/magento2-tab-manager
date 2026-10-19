@@ -160,7 +160,7 @@ Active,Aktiv
 Inactive,Inaktiv
 Display Conditions,Anzeigebedingungen
 Show this tab,Diesen Tab anzeigen
-"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Belassen Sie ""Bei jedem Produkt anzeigen"", um den Tab immer anzuzeigen. Wechseln Sie zu Regeln, um ihn einzuschränken — z. B. einen Rechner nur in Stein-Kategorien anzeigen, nicht bei Zubehör. Ein Produkt, auf das kein angezeigter Tab zutrifft, behält die eigenen Tabs des Themes."
+"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a size guide only on clothing categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Belassen Sie ""Bei jedem Produkt anzeigen"", um den Tab immer anzuzeigen. Wechseln Sie zu Regeln, um ihn einzuschränken — z. B. eine Größentabelle nur in Bekleidungs-Kategorien anzeigen, nicht bei Zubehör. Ein Produkt, auf das kein angezeigter Tab zutrifft, behält die eigenen Tabs des Themes."
 Custom CSS / JS (all store views),Eigenes CSS / JS (alle Store-Views)
 CSS,CSS
 Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.,"Wird innerhalb eines &lt;style&gt;-Tags auf Produktseiten ausgegeben, auf denen dieser Tab angezeigt wird. Ohne &lt;style&gt;-Tags — nur CSS."

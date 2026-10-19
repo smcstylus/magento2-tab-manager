@@ -160,7 +160,7 @@ Active,Actif
 Inactive,Inactif
 Display Conditions,Conditions d'affichage
 Show this tab,Afficher cet onglet
-"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a calculator only on stone categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Laissez « Afficher sur tous les produits » pour toujours afficher l'onglet. Passez aux règles pour le limiter — ex. afficher un calculateur uniquement sur les catégories de pierre, pas sur les accessoires. Un produit qui ne correspond à aucun onglet affiché conserve les onglets du thème."
+"Leave on ""Show on every product"" to always show the tab. Switch to rules to limit it — e.g. show a size guide only on clothing categories, not on accessories. A product matching no shown tab keeps the theme's own tabs.","Laissez « Afficher sur tous les produits » pour toujours afficher l'onglet. Passez aux règles pour le limiter — ex. afficher un guide des tailles uniquement sur les catégories de vêtements, pas sur les accessoires. Un produit qui ne correspond à aucun onglet affiché conserve les onglets du thème."
 Custom CSS / JS (all store views),CSS / JS personnalisé (toutes les vues magasin)
 CSS,CSS
 Rendered inside a &lt;style&gt; tag on product pages where this tab is shown. Without &lt;style&gt; tags — CSS only.,Inséré dans une balise &lt;style&gt; sur les pages produit où cet onglet est affiché. Sans balises &lt;style&gt; — CSS uniquement.

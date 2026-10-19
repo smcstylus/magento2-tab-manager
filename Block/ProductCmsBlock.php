@@ -13,9 +13,9 @@ declare(strict_types=1);
  * Usage (inside any WYSIWYG / CMS block content):
  *
  *   {{block class="SMCstylus\TabManager\Block\ProductCmsBlock" rules="
- *       easyfix -> video_easyfix;
- *       interior_icon & exterior_icon & easyblock -> video_easyblock_interior_exterior;
- *       interior_icon & !exterior_icon & grout_icon -> video_interior_only_with_grout
+ *       gaming & rgb_keyboard -> setup_gaming_rgb;
+ *       gaming & !rgb_keyboard -> setup_gaming;
+ *       usb4 -> setup_docking
  *   "}}
  *
  * Rule syntax — rules are separated by ";", the first match wins:

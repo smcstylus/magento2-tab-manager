@@ -140,10 +140,10 @@ class Index extends AbstractHelp
                 'blocks' => [
                     ['type' => 'p', 'text' => (string)__('Three blocks fill gaps Magento\'s own directives do not cover. They work inside any Text tab, CMS block or CMS page, through the native `{{block}}` directive.')],
                     ['type' => 'h3', 'text' => (string)__('One product attribute')],
-                    ['type' => 'code', 'text' => '{{block class="SMCstylus\TabManager\Block\ProductAttribute" code="flat_thickness" suffix=" cm"}}'],
+                    ['type' => 'code', 'text' => '{{block class="SMCstylus\TabManager\Block\ProductAttribute" code="screen_size" suffix=" in"}}'],
                     ['type' => 'p', 'text' => (string)__('`code` may list several comma-separated attribute codes; the first one with a value wins, so one tab can serve product families that store the same fact under different attributes. `default`, `prefix` and `suffix` are optional. Output follows the attribute\'s own front-end configuration: HTML-allowed attributes print as markup, everything else is escaped.')],
                     ['type' => 'h3', 'text' => (string)__('Conditional CMS block')],
-                    ['type' => 'code', 'text' => "{{block class=\"SMCstylus\\TabManager\\Block\\ProductCmsBlock\" rules=\"\n    easyfix -> video_easyfix;\n    interior_icon & exterior_icon & easyblock -> video_easyblock_interior_exterior;\n    interior_icon & !exterior_icon & grout_icon -> video_interior_only_with_grout\n\"}}"],
+                    ['type' => 'code', 'text' => "{{block class=\"SMCstylus\\TabManager\\Block\\ProductCmsBlock\" rules=\"\n    gaming & rgb_keyboard -> setup_gaming_rgb;\n    gaming & !rgb_keyboard -> setup_gaming;\n    usb4 -> setup_docking\n\" default=\"setup_general\"}}"],
                     ['type' => 'p', 'text' => (string)__('Rules are separated by `;`, the first match wins. A condition is an attribute code, optionally negated with `!`; it counts as true when the attribute has a value other than empty, `0` or "No". `default` names the CMS block identifier to use when nothing matches.')],
                     ['type' => 'h3', 'text' => (string)__('Product attachments')],
                     ['type' => 'code', 'text' => '{{block class="SMCstylus\TabManager\Block\ProductAttachments" title="Documentation"}}'],

@@ -18,14 +18,14 @@ declare(strict_types=1);
  * Usage (inside any WYSIWYG / CMS block content):
  *
  *   {{block class="SMCstylus\TabManager\Block\ProductAttribute" code="ean_code"}}
- *   {{block class="SMCstylus\TabManager\Block\ProductAttribute" code="flat_thickness" suffix=" cm"}}
- *   {{block class="SMCstylus\TabManager\Block\ProductAttribute" code="reaction_to_fire" default="-"}}
+ *   {{block class="SMCstylus\TabManager\Block\ProductAttribute" code="screen_size" suffix=" in"}}
+ *   {{block class="SMCstylus\TabManager\Block\ProductAttribute" code="warranty_years" default="-"}}
  *
  * Parameters:
  *   • code    (required) attribute code; several comma-separated codes may
  *             be given and the first one with a value wins, so a single tab
  *             can serve product families that store the same fact under
- *             different attributes (flat_thickness vs corner_thickness)
+ *             different attributes (battery_wh vs battery_capacity)
  *   • default (optional) text rendered when the value is empty
  *   • prefix  (optional) text prepended to a non-empty value
  *   • suffix  (optional) text appended to a non-empty value

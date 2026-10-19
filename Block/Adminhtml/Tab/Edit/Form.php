@@ -189,7 +189,7 @@ class Form extends Generic
             'text' => '<div id="smctm-condition-builder" class="smctm-condition-builder"></div>',
             'note' => __(
                 'Leave on "Show on every product" to always show the tab. '
-                . 'Switch to rules to limit it — e.g. show a calculator only on stone categories, '
+                . 'Switch to rules to limit it — e.g. show a size guide only on clothing categories, '
                 . 'not on accessories. A product matching no shown tab keeps the theme\'s own tabs.'
             ),
         ]);
