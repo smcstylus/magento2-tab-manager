@@ -1,13 +1,17 @@
 # Changelog
 
-Toate modificările importante ale modulului sunt documentate în acest fișier.
+All notable changes to this module are documented in this file.
 
-Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-> Schiță generată din istoricul Git al modulului; intrările sunt mesaje de commit,
-> nu note de release scrise pentru utilizatori. Revizuiește înainte de publicare.
+> Draft generated from the module Git history; entries are commit messages,
+> not user-facing release notes. Review before publication.
 
 ## [Unreleased]
+
+### Changed
+
+- Translated Romanian changelog text into English.
 
 ## [2.7.0] - 2026-10-22
 
