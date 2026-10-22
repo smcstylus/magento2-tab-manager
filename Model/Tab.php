@@ -36,23 +36,6 @@ class Tab extends AbstractModel
     }
 
     /**
-     * Icon markup to place before the tab label, or '' when unset.
-     *
-     * The class is filtered down to what an icon library can legitimately
-     * use, so a value typed in the admin can never inject markup into the
-     * tab title (which the theme prints unescaped).
-     */
-    public function getIconHtml(): string
-    {
-        $class = (string)preg_replace('/[^A-Za-z0-9 _-]/', '', (string)$this->getData('icon_class'));
-        $class = trim((string)preg_replace('/\s+/', ' ', $class));
-        if ($class === '') {
-            return '';
-        }
-        return '<i class="' . $class . ' smctm-tab-icon" aria-hidden="true" style="margin-right:6px"></i>';
-    }
-
-    /**
      * Resolve title for a store view with fallback to store 0.
      */
     public function getStoreTitle(int $storeId): string

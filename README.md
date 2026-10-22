@@ -12,7 +12,7 @@
 [![Magento](https://img.shields.io/badge/Magento-2.4.5%20–%202.4.6--p15-EE672F?logo=magento&logoColor=white)](#requirements)
 [![PHP](https://img.shields.io/badge/PHP-8.1%20–%208.2-777BB4?logo=php&logoColor=white)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f)](LICENSE)
-[![Icons](https://img.shields.io/badge/icons-Remix%20Icon%204.9.1-0a7bbb)](#highlights)
+[![Icons](https://img.shields.io/badge/icons-Font%20Awesome%20%C2%B7%20Bootstrap%20%C2%B7%20Remix-0a7bbb)](#highlights)
 
 [Highlights](#highlights) · [Screenshots](#screenshots) · [Directives](#directives-for-the-content) · [Admin](#admin) · [Install](#install) · [Documentation](https://github.com/smcstylus/magento2-tab-manager#readme)
 
@@ -69,8 +69,8 @@ theme templates.
 <td valign="top">
 
 ### 🎨 Icons, picked visually
-A searchable grid of every icon the storefront can render: **Remix Icon** ships with the module,
-plus the icon fonts the theme already loads.
+A searchable grid of every icon the storefront can render: **Font Awesome 4.7 and 6, Bootstrap Icons
+and Remix Icon** from Main Core, identical on any theme, plus the icon fonts the theme already loads.
 
 </td>
 <td valign="top">
@@ -172,11 +172,17 @@ when there are files (files from Amasty Product Attachments; the section stays e
 
 ### Icons
 
-Remix Icon 4.9.1 (3229 icons) is bundled under `view/base/web` — no CDN, no network at runtime —
-and its stylesheet is added to a product page only when a tab there uses a `ri-` class. Icon
-fonts the theme already loads (Font Awesome and others) are listed too; class lists are parsed
-from the stylesheets themselves. Remix Icon is released under the Remix Icon License 1.0, see
-`view/base/web/fonts/REMIXICON-LICENSE.txt`.
+The icons come from the isolated libraries of SMCstylus Main Core (1.8.9 or later), so a tab looks the
+same on any theme, whatever Font Awesome or Bootstrap version it loads: Font Awesome 4.7
+(`smc-fa47 fa-truck`), Font Awesome 6 Free (`smc-fa6s` / `smc-fa6r` / `smc-fa6b fa-house`), Bootstrap
+Icons (`smc-bi bi-cart`) and Remix Icon (`ri-home-line`). The icon picker stores that value. No CDN,
+no network at runtime; the stylesheets of only the libraries the tabs of a product page use are added
+to that page (Font Awesome 6 Brands only when a brand icon is used), none when a tab uses a theme font.
+
+A value saved earlier as Font Awesome 4 (`fa fa-truck`, `fa-truck`) is printed as the scoped Font
+Awesome 4.7 (`smc-fa47 fa-truck`), with no data migration. Any other class (an icon font of the theme,
+such as Porto Icons) is printed as typed and the theme provides the font; the picker lists those fonts
+too, read from the theme's stylesheets. Licences of the bundled libraries: Main Core, `view/base/web/icons`.
 
 ### How the order is kept
 
@@ -190,7 +196,7 @@ itself, so Reviews keeps its list, pagination and form. Managed tabs drop the th
 
 - Magento Open Source 2.4.5 – 2.4.6-p15
 - PHP 8.1 – 8.2
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.8.4
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.8.9
 
 ## Install
 

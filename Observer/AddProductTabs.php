@@ -38,8 +38,8 @@ use Magento\Framework\Registry;
 use Magento\Store\Model\StoreManagerInterface;
 use SMCstylus\MainCore\Logger\LoggerManager;
 use SMCstylus\TabManager\Block\TabContent;
-use SMCstylus\MainCore\Model\IconFontProvider;
 use SMCstylus\TabManager\Model\Tab;
+use SMCstylus\TabManager\Model\TabIcon;
 use SMCstylus\TabManager\Model\TabProvider;
 
 class AddProductTabs implements ObserverInterface
@@ -58,9 +58,9 @@ class AddProductTabs implements ObserverInterface
     private StoreManagerInterface $storeManager;
 
     /**
-     * @var IconFontProvider
+     * @var TabIcon
      */
-    private IconFontProvider $iconProvider;
+    private TabIcon $tabIcon;
 
     /**
      * @var \Magento\Framework\View\Page\Config
@@ -88,7 +88,7 @@ class AddProductTabs implements ObserverInterface
     public function __construct(
         TabProvider $tabProvider,
         StoreManagerInterface $storeManager,
-        IconFontProvider $iconProvider,
+        TabIcon $tabIcon,
         \Magento\Framework\View\Page\Config $pageConfig,
         LoggerManager $loggerManager,
         Registry $registry,
@@ -96,7 +96,7 @@ class AddProductTabs implements ObserverInterface
     ) {
         $this->tabProvider = $tabProvider;
         $this->storeManager = $storeManager;
-        $this->iconProvider = $iconProvider;
+        $this->tabIcon = $tabIcon;
         $this->pageConfig = $pageConfig;
         $this->logger = $loggerManager->getForModule('SMCstylus_TabManager');
         $this->registry = $registry;
@@ -175,7 +175,7 @@ class AddProductTabs implements ObserverInterface
             }
 
             $this->addCustomAssets($layout, $managedTabs);
-            $this->addRemixStylesheet($managedTabs);
+            $this->addIconStylesheets($managedTabs);
         } catch (\Throwable $e) {
             $this->logger->error('Product tab injection failed', [
                 'module' => 'SMCstylus_TabManager',
@@ -240,19 +240,17 @@ class AddProductTabs implements ObserverInterface
     }
 
     /**
-     * Load the bundled Remix Icon stylesheet, but only when a tab on this
-     * page actually uses one of its classes — no reason to ship 150KB of
-     * icon CSS to a product page whose tabs use the theme's own font.
+     * Load the stylesheets of MainCore's icon libraries (Font Awesome 4.7 / 6, Bootstrap Icons, Remix), but only
+     * those a tab on this page actually uses: nothing for tabs that use the theme's own icon font. Page-level, so
+     * full page cache and Varnish serve the same links with the page.
      *
      * @param Tab[] $tabs
      */
-    private function addRemixStylesheet(array $tabs): void
+    private function addIconStylesheets(array $tabs): void
     {
-        foreach ($tabs as $tab) {
-            if ($this->iconProvider->isRemixIcon((string)$tab->getData('icon_class'))) {
-                $this->pageConfig->addPageAsset(IconFontProvider::REMIX_CSS);
-                return;
-            }
+        $values = array_map(fn (Tab $tab) => (string)$tab->getData('icon_class'), $tabs);
+        foreach ($this->tabIcon->cssAssets($values) as $asset) {
+            $this->pageConfig->addPageAsset($asset);
         }
     }
 
@@ -291,7 +289,7 @@ class AddProductTabs implements ObserverInterface
         // admin-typed title is escaped here: "A & B" or "<" stay text.
         $title = (string)$this->escaper->escapeHtml($tab->getStoreTitle($storeId));
 
-        $icon = $tab->getIconHtml();
+        $icon = $this->tabIcon->html((string)$tab->getData('icon_class'));
 
         if ($tab->getData('type') === Tab::TYPE_THEME) {
             $alias = (string)$tab->getData('theme_child');

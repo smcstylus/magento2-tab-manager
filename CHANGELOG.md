@@ -9,6 +9,19 @@ Formatul urmează [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-10-22
+
+### Added
+
+- Tab icons come from Main Core's isolated icon libraries (Font Awesome 4.7 and 6 Free, Bootstrap Icons, Remix Icon), so they look the same on any theme. The icon picker offers those libraries (with "Show more" paging) followed by the theme's own icon fonts; the stored value is the library value, e.g. `smc-fa6s fa-house`.
+
+### Changed
+
+- A tab saved with a Font Awesome 4 class (`fa fa-truck`, `fa-truck`) is printed as the scoped Font Awesome 4.7, with no data migration; a theme's own icon font is printed as before.
+- A product page loads only the stylesheets of the libraries its tabs use (Font Awesome 6 Brands only for a brand icon), none for theme fonts.
+- Help, README and the form note describe the bundled libraries; translations en, ro, fr, de, it.
+- Requires SMCstylus Main Core 1.8.9 or later.
+
 ## [2.6.7] - 2026-10-19
 
 ### Changed

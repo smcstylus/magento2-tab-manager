@@ -37,6 +37,11 @@ class FormEnhancements extends FormWidgets
     private ProductAttributes $attributeSource;
 
     /**
+     * @var IconFontProvider
+     */
+    private IconFontProvider $icons;
+
+    /**
      * === SECTION: Constructor
      */
     public function __construct(
@@ -47,7 +52,26 @@ class FormEnhancements extends FormWidgets
         array $data = []
     ) {
         parent::__construct($context, $json, $iconProvider, $data);
+        $this->icons = $iconProvider;
         $this->attributeSource = $attributeSource;
+    }
+
+    /**
+     * The icon browser offers MainCore's bundled libraries (Font Awesome 4.7 / 6, Bootstrap Icons, Remix), then the
+     * theme's own icon fonts. The theme's Font Awesome and Remix lists are left out: the bundled ones replace them
+     * (a theme "fa fa-x" value still renders, as the scoped Font Awesome 4.7).
+     *
+     * @inheritDoc
+     */
+    public function getJsConfigJson(): string
+    {
+        $config = json_decode(parent::getJsConfigJson(), true);
+        $theme = array_filter(
+            $this->icons->getFontLibraries(),
+            static fn (array $lib) => !in_array($lib['label'], ['Remix Icon', 'Font Awesome'], true)
+        );
+        $config['fontLibraries'] = array_merge($this->icons->getLibraries(), array_values($theme));
+        return (string)json_encode($config);
     }
 
     /**

@@ -20,8 +20,13 @@
     <head>
         <!-- Shared form widgets: collapsible fieldsets, insert-attribute bar, icon picker/browser -->
         <css src="SMCstylus_MainCore::css/form-widgets.css"/>
-        <!-- Bundled icon font, so a chosen icon previews in the form right away -->
+        <!-- Bundled icon libraries (scoped, so they cannot touch the admin), so a chosen icon previews right away -->
         <css src="SMCstylus_MainCore::css/remixicon.css"/>
+        <css src="SMCstylus_MainCore::icons/fa47/smc-fa47.css"/>
+        <css src="SMCstylus_MainCore::icons/fa6/smc-fa6-solid.css"/>
+        <css src="SMCstylus_MainCore::icons/fa6/smc-fa6-regular.css"/>
+        <css src="SMCstylus_MainCore::icons/fa6/smc-fa6-brands.css"/>
+        <css src="SMCstylus_MainCore::icons/bi/smc-bi.css"/>
         <!-- Condition builder styles -->
         <css src="SMCstylus_TabManager::css/tab-form.css"/>
     </head>

@@ -149,7 +149,7 @@ class Form extends Generic
             'value' => (string)$tab->getData('icon_class'),
             'note' => __(
                 'Optional icon shown before the tab label — use "Browse all icons" to pick one by sight. '
-                . 'Remix Icon ships with this module (e.g. <code>ri-file-text-line</code>); the icon fonts the theme already loads can be used too. '
+                . 'Font Awesome 4.7 and 6, Bootstrap Icons and Remix Icon ship with Main Core and look the same on any theme (e.g. <code>smc-fa6s fa-house</code>); the icon fonts the theme already loads can be used too. '
                 . 'Works for theme tabs as well, keeping their original label.'
             ),
         ]);
