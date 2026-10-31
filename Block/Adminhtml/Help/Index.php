@@ -94,7 +94,7 @@ class Index extends AbstractHelp
                         [(string)__('Type'), (string)__('Text / WYSIWYG, CMS Block, or Existing theme tab.'), (string)__('Always')],
                         [(string)__('Theme Tab'), (string)__('Alias of the existing theme/core tab this entry manages, detected from the theme layout.'), (string)__('Type = Existing theme tab')],
                         ['CMS Block', (string)__('Identifier of the CMS block to render.'), (string)__('Type = CMS Block')],
-                        [(string)__('Icon CSS class'), (string)__('Class shown before the tab label. Pick one from the bundled libraries (Font Awesome 4.7 and 6, Bootstrap Icons, Remix Icon; e.g. `smc-fa6s fa-house`) or type the class of an icon font the theme loads.'), (string)__('Optional, any type')],
+                        [(string)__('Icon CSS class'), (string)__('Class shown before the tab label. Pick one from the bundled libraries (Font Awesome 4.7 and 6, Bootstrap Icons, Remix Icon; e.g. `smc-fa6s fa-house`) or type the class of an icon font the theme loads. On the storefront Font Awesome 6, Bootstrap Icons and Remix Icon are drawn as inline SVG, so no icon font is loaded for them; Font Awesome 4.7 and the theme\'s fonts still use the font.'), (string)__('Optional, any type')],
                         [(string)__('Sort Order'), (string)__('Position among the shown tabs, ascending. Rewritten in steps of 10 whenever the grid is reordered by drag and drop.'), (string)__('Always')],
                         [(string)__('Status'), (string)__('Active or Inactive. At least one active tab turns exclusive mode on for every store view.'), (string)__('Always')],
                         ['CSS', (string)__('Printed once inside a `<style>` tag on every product page where this tab is shown. All store views, no `<style>` tags in the field itself.'), (string)__('Optional')],
@@ -143,7 +143,7 @@ class Index extends AbstractHelp
                     ['type' => 'p', 'text' => (string)__('Rules are separated by `;`, the first match wins. A condition is an attribute code, optionally negated with `!`; it counts as true when the attribute has a value other than empty, `0` or "No". `default` names the CMS block identifier to use when nothing matches.')],
                     ['type' => 'h3', 'text' => (string)__('Product attachments')],
                     ['type' => 'code', 'text' => '{{block class="SMCstylus\TabManager\Block\ProductAttachments" title="Documentation"}}'],
-                    ['type' => 'p', 'text' => (string)__('Renders the current product\'s Amasty Product Attachment files, with a heading printed only when there is at least one file. Renders nothing when the product has none, when the attachment module is unavailable, or outside a product page.')],
+                    ['type' => 'p', 'text' => (string)__('Renders the current product\'s files, with a heading printed only when there is at least one file. Uses SMCstylus Product Attachments when it is enabled, otherwise Amasty Product Attachment when that is enabled, otherwise nothing. Renders nothing when the product has none or outside a product page.')],
                 ],
             ],
             [

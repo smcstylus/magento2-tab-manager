@@ -149,7 +149,10 @@ Rules are separated by `;`, conditions by `&`, `!` negates, the first match wins
 a fallback identifier. Blocks resolve by identifier, so every store view gets its own version.
 
 **`ProductAttachments`** lists the product's downloadable files under a heading that appears only
-when there are files (files from Amasty Product Attachments; the section stays empty without it):
+when there are files. It works with whichever attachments module the shop runs: with
+**SMCstylus Product Attachments** enabled it renders that module's block (the `title` becomes its
+heading); otherwise with **Amasty Product Attachment** enabled it renders Amasty's block and prints the
+`title` (in `tag`, default `h3`) above it; with neither enabled it renders nothing, and logs nothing:
 
 ```text
 {{block class="SMCstylus\TabManager\Block\ProductAttachments" title="Documentation"}}
@@ -173,12 +176,19 @@ when there are files (files from Amasty Product Attachments; the section stays e
 
 ### Icons
 
-The icons come from the isolated libraries of SMCstylus Main Core (1.8.9 or later), so a tab looks the
+The icons come from the isolated libraries of SMCstylus Main Core (1.17.0 or later), so a tab looks the
 same on any theme, whatever Font Awesome or Bootstrap version it loads: Font Awesome 4.7
 (`smc-fa47 fa-truck`), Font Awesome 6 Free (`smc-fa6s` / `smc-fa6r` / `smc-fa6b fa-house`), Bootstrap
 Icons (`smc-bi bi-cart`) and Remix Icon (`ri-home-line`). The icon picker stores that value. No CDN,
 no network at runtime; the stylesheets of only the libraries the tabs of a product page use are added
 to that page (Font Awesome 6 Brands only when a brand icon is used), none when a tab uses a theme font.
+
+On the storefront, Font Awesome 6, Bootstrap Icons and Remix Icon icons are drawn as **inline SVG**
+(Main Core 1.17.0 or later bundles their official SVG sprites): a `<span class="smc-tab-icon">` of 1em
+height around the `<svg>`, in the tab's text colour (`currentColor`, so active and hover states follow
+it), and the icon font is **not loaded** for them. Only Font Awesome 4.7 and a theme's own icon fonts,
+which have no official SVG, still use the font, and a product page loads a library's stylesheet only
+when at least one of its tabs needs it. The icon picker in the admin is unchanged.
 
 A value saved earlier as Font Awesome 4 (`fa fa-truck`, `fa-truck`) is printed as the scoped Font
 Awesome 4.7 (`smc-fa47 fa-truck`), with no data migration. Any other class (an icon font of the theme,
@@ -197,7 +207,7 @@ itself, so Reviews keeps its list, pagination and form. Managed tabs drop the th
 
 - Magento Open Source 2.4.5 – 2.4.6-p15
 - PHP 8.1 – 8.2
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.8.9
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) >= 1.17.0
 
 ## Install
 

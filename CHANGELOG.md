@@ -9,9 +9,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-10-31
+
+### Added
+
+- The `ProductAttachments` directive supports SMCstylus Product Attachments: when that module is enabled it renders its block (the `title` becomes its heading, printed only when there are files); otherwise, when Amasty Product Attachment is enabled, it renders Amasty's block as before, with the `title` above it; otherwise nothing, and nothing is logged. Modules are detected with the module manager instead of a class check.
+
 ### Changed
 
 - Translated Romanian changelog text into English.
+- Tab title icons are drawn as inline SVG on the storefront wherever Main Core has the SVG (Font Awesome 6 solid / regular / brands, Bootstrap Icons, Remix Icon): `<span class="smc-tab-icon" aria-hidden="true">` with the `<svg>` at 1em height in the tab's text colour (`currentColor`: active and hover follow the tab), same size and baseline as the font glyph. The icon font is no longer loaded for them; a product page adds a library's stylesheet only when at least one of its tabs still needs the font (Font Awesome 4.7, a theme's own font). The admin icon picker is unchanged.
+- Help, README and the form note describe both; translations en, ro, fr, de, it.
+- Requires SMCstylus Main Core 1.17.0 or later (`Icon\IconSvg`).
 
 ## [2.7.0] - 2026-10-22
 
