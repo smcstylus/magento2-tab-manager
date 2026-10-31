@@ -220,10 +220,12 @@ php bin/magento cache:flush
 
 ## Links
 
-- [Repository](https://github.com/smcstylus/magento2-tab-manager)
-- [Documentation](https://github.com/smcstylus/magento2-tab-manager#readme)
-- [Changelog](https://github.com/smcstylus/magento2-tab-manager/blob/main/CHANGELOG.md)
+- Repository: <https://github.com/smcstylus/magento2-tab-manager>
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
+- Issues: <https://github.com/smcstylus/magento2-tab-manager/issues>
 
 ## License
 
-[MIT](LICENSE) © Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
+MIT. See [LICENSE](LICENSE).
+
+© Mihai Calin Simion · [simion.mihai.calin@gmail.com](mailto:simion.mihai.calin@gmail.com) · [smcstylus.com](https://smcstylus.com) · [github.com/smcstylus](https://github.com/smcstylus)
