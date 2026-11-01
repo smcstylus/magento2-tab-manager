@@ -9,6 +9,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-11-01
+
+### Added
+
+- `SMCstylus\TabManager\Block\Product\Datasheet`, the block class for the theme's "Data Sheet" product tab (`datasheet.phtml`): `getProduct()` (the product of the page) and `getProductById($id)` (a product in the current store, or an empty `DataObject` for an empty, non-numeric or missing id, never an exception). It replaces the block class a third-party module supplied for the same tab.
+- Help page and README describe the block (layout and `{{block}}` usage, template example); translations en, fr, de, it, ro.
+
 ## [2.8.0] - 2026-10-31
 
 ### Added
@@ -17,7 +24,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- Translated Romanian changelog text into English.
 - Tab title icons are drawn as inline SVG on the storefront wherever Main Core has the SVG (Font Awesome 6 solid / regular / brands, Bootstrap Icons, Remix Icon): `<span class="smc-tab-icon" aria-hidden="true">` with the `<svg>` at 1em height in the tab's text colour (`currentColor`: active and hover follow the tab), same size and baseline as the font glyph. The icon font is no longer loaded for them; a product page adds a library's stylesheet only when at least one of its tabs still needs the font (Font Awesome 4.7, a theme's own font). The admin icon picker is unchanged.
 - Help, README and the form note describe both; translations en, ro, fr, de, it.
 - Requires SMCstylus Main Core 1.17.0 or later (`Icon\IconSvg`).
@@ -27,6 +33,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Tab icons come from Main Core's isolated icon libraries (Font Awesome 4.7 and 6 Free, Bootstrap Icons, Remix Icon), so they look the same on any theme. The icon picker offers those libraries (with "Show more" paging) followed by the theme's own icon fonts; the stored value is the library value, e.g. `smc-fa6s fa-house`.
+- Self-check `Test/check-icons.php`: markup per kind of icon value, the stylesheets per set of tabs, the picker's libraries.
 
 ### Changed
 

@@ -144,6 +144,13 @@ class Index extends AbstractHelp
                     ['type' => 'h3', 'text' => (string)__('Product attachments')],
                     ['type' => 'code', 'text' => '{{block class="SMCstylus\TabManager\Block\ProductAttachments" title="Documentation"}}'],
                     ['type' => 'p', 'text' => (string)__('Renders the current product\'s files, with a heading printed only when there is at least one file. Uses SMCstylus Product Attachments when it is enabled, otherwise Amasty Product Attachment when that is enabled, otherwise nothing. Renders nothing when the product has none or outside a product page.')],
+                    ['type' => 'h3', 'text' => (string)__('Data sheet block')],
+                    ['type' => 'p', 'text' => (string)__("The block class behind the theme's Data Sheet product tab. It gives a template `getProduct()` (the current product) and `getProductById($id)` (a linked product loaded for the current store, or an empty object when the id is missing or the product does not exist, so `->getName()` never fails). Use it in a layout file, with your own template:")],
+                    ['type' => 'code', 'text' => '<block class="SMCstylus\TabManager\Block\Product\Datasheet" name="datasheet.tab" template="Vendor_Module::path.phtml" group="detailed_info"/>'],
+                    ['type' => 'p', 'text' => (string)__('Or in a text tab, with any template that exists in the theme or a module:')],
+                    ['type' => 'code', 'text' => '{{block class="SMCstylus\TabManager\Block\Product\Datasheet" template="Vendor_Module::path.phtml"}}'],
+                    ['type' => 'p', 'text' => (string)__("In the template, print a linked product's name, escaped:")],
+                    ['type' => 'code', 'text' => '<?= $block->escapeHtml($block->getProductById($_product->getGlueId())->getName()) ?>'],
                 ],
             ],
             [

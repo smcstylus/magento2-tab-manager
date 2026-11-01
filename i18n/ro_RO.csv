@@ -219,3 +219,7 @@ Help,Ajutor
 About,Despre
 SMCstylus Modules,Module SMCstylus
 About Page,Pagina Despre
+"Data sheet block","Bloc fișă tehnică"
+"The block class behind the theme's Data Sheet product tab. It gives a template `getProduct()` (the current product) and `getProductById($id)` (a linked product loaded for the current store, or an empty object when the id is missing or the product does not exist, so `->getName()` never fails). Use it in a layout file, with your own template:","Clasa de bloc din spatele tabului de produs Fișă tehnică al temei. Oferă unui template `getProduct()` (produsul curent) și `getProductById($id)` (un produs legat, încărcat pentru magazinul curent, sau un obiect gol când id-ul lipsește ori produsul nu există, deci `->getName()` nu eșuează niciodată). Se folosește într-un fișier de layout, cu propriul template:"
+"Or in a text tab, with any template that exists in the theme or a module:","Sau într-un tab de text, cu orice template din temă sau dintr-un modul:"
+"In the template, print a linked product's name, escaped:","În template, afișați numele unui produs legat, cu escape:"

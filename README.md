@@ -158,6 +158,19 @@ heading); otherwise with **Amasty Product Attachment** enabled it renders Amasty
 {{block class="SMCstylus\TabManager\Block\ProductAttachments" title="Documentation"}}
 ```
 
+**`Product\Datasheet`** is the block class behind the theme's Data Sheet product tab. A template gets
+`getProduct()` (the current product) and `getProductById($id)` (a linked product loaded for the
+current store, or an empty object when the id is missing or the product does not exist, so
+`->getName()` never fails). In a layout file:
+
+```xml
+<block class="SMCstylus\TabManager\Block\Product\Datasheet" name="datasheet.tab"
+       template="Vendor_Module::path.phtml" group="detailed_info"/>
+```
+
+or in a text tab: `{{block class="SMCstylus\TabManager\Block\Product\Datasheet" template="Vendor_Module::path.phtml"}}`.
+In the template: `<?= $block->escapeHtml($block->getProductById($_product->getGlueId())->getName()) ?>`.
+
 ## Admin
 
 **SMCstylus Tools → Tab Manager → Manage Tabs** — ACL `SMCstylus_TabManager::tabs`.

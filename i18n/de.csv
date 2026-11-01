@@ -219,3 +219,7 @@ Help,Hilfe
 About,Über
 SMCstylus Modules,SMCstylus Module
 About Page,Info-Seite
+"Data sheet block","Datenblatt-Block"
+"The block class behind the theme's Data Sheet product tab. It gives a template `getProduct()` (the current product) and `getProductById($id)` (a linked product loaded for the current store, or an empty object when the id is missing or the product does not exist, so `->getName()` never fails). Use it in a layout file, with your own template:","Die Blockklasse hinter dem Produkt-Tab Datenblatt des Themes. Sie gibt einem Template `getProduct()` (das aktuelle Produkt) und `getProductById($id)` (ein verknüpftes Produkt für den aktuellen Store, oder ein leeres Objekt, wenn die ID fehlt oder das Produkt nicht existiert, sodass `->getName()` nie fehlschlägt). In einer Layout-Datei mit eigenem Template verwenden:"
+"Or in a text tab, with any template that exists in the theme or a module:","Oder in einem Text-Tab, mit einem beliebigen Template aus dem Theme oder einem Modul:"
+"In the template, print a linked product's name, escaped:","Im Template den Namen eines verknüpften Produkts maskiert ausgeben:"
