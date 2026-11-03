@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-11-03
+
+### Fixed
+
+- A theme tab placed by the module (for example Reviews) keeps its own id (`#tab-label-reviews`, `#reviews`) instead of `smctab_<name>`. Magento loads the review list only when that tab opens, so approved reviews never showed, and the "N reviews" and "Add your review" links under the product name did not open the tab. The rule that hides the theme's icon box now targets that id too.
+
 ## [2.9.0] - 2026-11-01
 
 ### Added

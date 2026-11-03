@@ -203,7 +203,9 @@ class AddProductTabs implements ObserverInterface
         // know, so the box would sit empty and look like an indent:
         // fill it with the chosen artwork, or remove it entirely.
         foreach ($tabs as $tab) {
-            $selector = '#tab-label-smctab_' . $this->slug((string)$tab->getData('identifier'));
+            $selector = $tab->getData('type') === Tab::TYPE_THEME
+                ? '#tab-label-' . (string)$tab->getData('theme_child')
+                : '#tab-label-smctab_' . $this->slug((string)$tab->getData('identifier'));
             $iconRule = $this->iconRule($tab, $selector);
             if ($iconRule !== '') {
                 $css[] = $iconRule;
@@ -316,7 +318,9 @@ class AddProductTabs implements ObserverInterface
                 ['data' => ['source_block' => $sourceName]]
             );
             $proxy->setData('title', $icon . $label);
-            $layout->setChild(self::DETAILS_BLOCK, $proxyName, 'smctab_' . $this->slug($alias));
+            // The theme tab keeps its own alias, so its element ids stay what Magento's scripts look for
+            // (#tab-label-reviews: the review list only loads when that tab opens; #reviews links).
+            $layout->setChild(self::DETAILS_BLOCK, $proxyName, $alias);
             $layout->addToParentGroup($proxyName, self::GROUP);
 
             return $proxyName;
