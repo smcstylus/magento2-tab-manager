@@ -225,10 +225,23 @@ itself, so Reviews keeps its list, pagination and form. Managed tabs drop the th
 ## Install
 
 ```bash
+composer require smcstylus/module-tab-manager
 php bin/magento module:enable SMCstylus_TabManager
 php bin/magento setup:upgrade
 php bin/magento cache:flush
 ```
+
+Composer also installs SMCstylus Main Core, which the module needs.
+
+<details>
+<summary>Without Composer</summary>
+
+Copy the module to `app/code/SMCstylus/TabManager` and [Main Core](https://github.com/smcstylus/magento2-main-core) to `app/code/SMCstylus/MainCore`, then run
+the `bin/magento` commands above, enabling `SMCstylus_MainCore` together with the module.
+
+</details>
+
+**Update:** `composer update smcstylus/module-tab-manager`, then `setup:upgrade` and `cache:flush`, then the static content deploy below.
 
 > [!IMPORTANT]
 > The WYSIWYG **Show / Hide Editor** and **Insert Widget** buttons need the admin static content.
@@ -246,6 +259,7 @@ php bin/magento cache:flush
 - Repository: <https://github.com/smcstylus/magento2-tab-manager>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-tab-manager/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-tab-manager>
 
 ## License
 
